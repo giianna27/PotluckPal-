@@ -26,3 +26,9 @@ summer and it was definitely tricky trying to coordinate the different types of 
 enough supplies (cutlery, plates, games, etc.) to make everything work. Potlucks are one of my favourite things to do 
 with friends and they come in so many different forms that I know a lot of people would benefit from such an application! 
 
+## User Stories
+- As a User, I want to be able to add a dish to a certain category, my own list of dishes, and the overall list of dishes. 
+- As a User, I want to be able to add a dish to the list of dishes a person is bringing. 
+- As a User, I want to be able to view a list of dishes that are part of a certain category. 
+- As a User, I want to check if a dish is already in the list of all dishes. 
+- As a User, I want to check if a category has any dishes. 
