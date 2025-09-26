@@ -1,10 +1,28 @@
-# My Personal Project
+# My Personal Project: Potluck Planner 
 
-## A subtitle
+## General Overview and Rationale 
+My Potluck Planner will be an application that helps large groups of friends efficiently and successfully plan 
+a potluck with a diverse range and abundant amount of food. Users will be able to add the items they plan to 
+bring into the Java program and organize the dishes in categories such as appetizers, vegetarian, carbohydrate-heavy, 
+meat, drinks, alcoholic-drinks, desserts, cutlery, games, snacks, etc. Once items are stored in the data base, 
+users will be able to access the information to see what their friends plan to bring, which categories are lacking
+in dishes, and who is bringing a certain dish. This will help people plan what dishes they want to bring and ensure 
+there is a diversity of items so the meal is enjoyable and complete. This application will help friend groups save 
+time and miscommunication issues and make the overall potluck experience more optimal! 
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+## Anticipated Features 
+- logging the dish you are bringing, serving size, and category it belongs to
+- removing/changing the dish you are bringing
+- labelling which person is bringing which dish
+- retrieve a list of foods in each category
+- returning the category with the least amount of dishes logged
+- returning the person who is bringing a certain dish 
+- checking if a dish is already in the collection of all dishes 
+- returning the users that have not yet logged any dishes they plan to bring 
 
-An example of text with **bold** and *italic* fonts.  
+## Personal Interest 
+This project is of interest to me because I planned two potlucks with a rather large group of friends over the 
+summer and it was definitely tricky trying to coordinate the different types of dishes we wanted to bring. It was an organizational hassle to make sure we had a good variety of food, that there would be no duplicates, and that we had 
+enough supplies (cutlery, plates, games, etc.) to make everything work. Potlucks are one of my favourite things to do 
+with friends and they come in so many different forms that I know a lot of people would benefit from such an application! 
+
