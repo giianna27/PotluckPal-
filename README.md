@@ -12,13 +12,11 @@ time and miscommunication issues and make the overall potluck experience more op
 
 ## Anticipated Features 
 - logging the dish you are bringing, serving size, and category it belongs to
-- removing/changing the dish you are bringing
+- changing the details of the dish 
 - labelling which person is bringing which dish
 - retrieve a list of foods in each category
-- returning the category with the least amount of dishes logged
 - returning the person who is bringing a certain dish 
-- checking if a dish is already in the collection of all dishes 
-- returning the users that have not yet logged any dishes they plan to bring 
+- checking if a dish is already in a category 
 
 ## Personal Interest 
 This project is of interest to me because I planned two potlucks with a rather large group of friends over the 
@@ -27,8 +25,9 @@ enough supplies (cutlery, plates, games, etc.) to make everything work. Potlucks
 with friends and they come in so many different forms that I know a lot of people would benefit from such an application! 
 
 ## User Stories
-- As a User, I want to be able to add a dish to a certain category, my own list of dishes, and the overall list of dishes. 
+- As a User, I want to be able to add a dish to a certain category 
 - As a User, I want to be able to add a dish to the list of dishes a person is bringing. 
 - As a User, I want to be able to view a list of dishes that are part of a certain category. 
 - As a User, I want to check if a dish is already in the list of all dishes. 
-- As a User, I want to check if a category has any dishes. 
+- As a User, I want to check if a category has any dishes
+- As a User, I want to create a Potluck event where people can add themselves as an attendee and add the dishes they plan to bring
