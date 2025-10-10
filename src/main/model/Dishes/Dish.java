@@ -1,6 +1,5 @@
 package model.Dishes;
 
-
 // Represents a dish having a category, a potlucker (string) who is bringing the dish 
 public class Dish {
     private String dishName;
@@ -23,45 +22,60 @@ public class Dish {
 
     // EFFECTS: creates a label for a dish that summarizes its information in one
     // string
-    public String label() {
-        return null;
+    public String createLabel() {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        stringBuilder.append(dishName)
+                .append(" (")
+                .append(categoryName.toString())
+                .append(")")
+                .append(" - ")
+                .append(servingSize)
+                .append(" serving(s). ")
+                .append("Brought by ")
+                .append(potlucker.getPotluckerName())
+                .append(".");
+
+        return stringBuilder.toString();
     }
 
-     public String getDishName() {
-        return null;
+    public String getDishName() {
+        return dishName;
     }
 
-    //MODIFIES: this
+    // MODIFIES: this
     public void setDishName(String dishName) {
-        // stub
+        this.dishName = dishName;
     }
 
-    public String getPotlucker() {
-        return null;
+    public Potlucker getPotlucker() {
+        return potlucker;
     }
 
-    //MODIFIES: this
+    // MODIFIES: this
     public void setPotlucker(Potlucker potlucker) {
-        // stub
+        this.potlucker = potlucker;
     }
 
     public CategoryName getCategory() {
-        return null;
+        return categoryName;
     }
 
-    //MODIFIES: this
+    // MODIFIES: this
     public void setCategory(CategoryName categoryName) {
-        // stub
+        this.categoryName = categoryName;
     }
 
     public int getServingSize() {
-        return 0;
+        return servingSize;
     }
 
-    //MODIFIES: this
-    //REQUIRES: servingSize > 0
+    // REQUIRES: servingSize > 0
+    // MODIFIES: this
     public void setServingSize(int servingSize) {
-        // stub
+        if (servingSize > 0) {
+            this.servingSize = servingSize;
+        }
     }
 
 }
