@@ -31,3 +31,5 @@ with friends and they come in so many different forms that I know a lot of peopl
 - As a User, I want to check if a dish is already in the list of all dishes. 
 - As a User, I want to check if a category has any dishes
 - As a User, I want to create a Potluck event where people can add themselves as an attendee and add the dishes they plan to bring
+- As a User, I want to be have the option to save the data I stored in a Potluck to file
+- As a User, I want to be have the option to reload and resume the Potluck that I created earlier  
