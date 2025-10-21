@@ -5,12 +5,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
-import model.Dishes.Category;
-import model.Dishes.CategoryName;
-import model.Dishes.Dish;
-import model.Dishes.Potlucker;
+import model.Potluck.Category;
+import model.Potluck.CategoryName;
+import model.Potluck.Dish;
+import model.Potluck.Potlucker;
 
 public class CategoryTest {
     private Dish testDish1;
@@ -23,11 +21,11 @@ public class CategoryTest {
 
     @BeforeEach
     void runBefore() {
+        testPotlucker1 = new Potlucker("Jenise");
+        testPotlucker2 = new Potlucker("Abby");
         testDish1 = new Dish("Fries", testPotlucker2, CategoryName.APPETIZER, 2);
         testDish2 = new Dish("Vodka", testPotlucker1, CategoryName.DRINK, 4);
         testDish3 = new Dish("Redbull", testPotlucker1, CategoryName.DRINK, 8);
-        testPotlucker1 = new Potlucker("Jenise");
-        testPotlucker2 = new Potlucker("Abby");
         dishesAppetizers = new Category(CategoryName.APPETIZER);
         dishesDrinks = new Category(CategoryName.DRINK);
     }
@@ -39,12 +37,13 @@ public class CategoryTest {
         
     }
     @Test
-    void testAddDish(Dish dish) {
+    void testAddDish() {
         dishesAppetizers.addDish(testDish1);
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
+        
         dishesAppetizers.addDish(testDish2);
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
-        assertEquals(null, dishesAppetizers.getDishes().get(1));
+        assertFalse(dishesAppetizers.getDishes().contains(testDish2));
         dishesDrinks.addDish(testDish2);
         assertEquals(testDish2, dishesDrinks.getDishes().get(0));
     }
@@ -54,14 +53,14 @@ public class CategoryTest {
         dishesAppetizers.addDish(testDish1);
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
         dishesAppetizers.removeDish(testDish1);
-        assertEquals(null, dishesAppetizers.getDishes().get(0));
+        assertFalse(dishesAppetizers.getDishes().contains(testDish1));
 
         dishesDrinks.addDish(testDish2);
         dishesDrinks.addDish(testDish3);
         assertEquals(testDish2, dishesDrinks.getDishes().get(0));
         dishesDrinks.removeDish(testDish2);
         assertEquals(testDish3, dishesDrinks.getDishes().get(0));
-        assertEquals(null, dishesDrinks.getDishes().get(1));
+        assertFalse(dishesDrinks.getDishes().contains(testDish2));
     }
 
     @Test
@@ -74,10 +73,10 @@ public class CategoryTest {
     }
 
     @Test
-    void testFindDish(String dishName) {
+    void testFindDish() {
         dishesAppetizers.addDish(testDish1);
-        assertEquals("Fries (APPETIZER) - 2 servings. Brought by Abby.", dishesAppetizers.findDish("Fries"));
-        assertEquals(null, dishesAppetizers.findDish("Vodka"));
+        assertEquals("Fries (APPETIZER) - 2 serving(s). Brought by Abby.", dishesAppetizers.findDish("Fries"));
+        assertEquals("Dish not found in this category.", dishesAppetizers.findDish("Vodka"));
     }
 
     @Test

@@ -1,4 +1,4 @@
-package model.Dishes;
+package model.Potluck;
 
 //Represents the different categories a dish can belong to
 public enum CategoryName {

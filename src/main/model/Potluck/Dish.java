@@ -1,11 +1,10 @@
-package model.Dishes;
+package model.Potluck;
 
 // Represents a dish having a category, a potlucker (string) who is bringing the dish 
 public class Dish {
     private String dishName;
     private Potlucker potlucker;
     private CategoryName categoryName;
-    private String dishLabel;
     private int servingSize;
 
     // REQUIRES: potlucker has a non-zero string length
@@ -40,7 +39,7 @@ public class Dish {
     }
 
     public String getDishName() {
-        return dishName;
+        return this.dishName;
     }
 
     // MODIFIES: this
@@ -49,16 +48,17 @@ public class Dish {
     }
 
     public Potlucker getPotlucker() {
-        return potlucker;
+        return this.potlucker;
     }
 
+    // REQUIRES: must be associated with the name of a potlucker that already exists 
     // MODIFIES: this
     public void setPotlucker(Potlucker potlucker) {
         this.potlucker = potlucker;
     }
 
     public CategoryName getCategory() {
-        return categoryName;
+        return this.categoryName;
     }
 
     // MODIFIES: this
@@ -67,7 +67,7 @@ public class Dish {
     }
 
     public int getServingSize() {
-        return servingSize;
+        return this.servingSize;
     }
 
     // REQUIRES: servingSize > 0

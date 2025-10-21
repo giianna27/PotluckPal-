@@ -1,11 +1,7 @@
-package model.Dishes;
+package model.Potluck;
 
 import java.util.ArrayList;
 import java.util.List;
-import model.Dishes.CategoryName;
-import model.Dishes.Dish;
-
-import javax.print.attribute.standard.RequestingUserName;
 
 //Represents a list of dishes that belong to a category  
 public class Category {
@@ -63,11 +59,11 @@ public class Category {
     }
 
     public CategoryName getCategory() {
-        return categoryName;
+        return this.categoryName;
     }
 
     public List<Dish> getDishes() {
-        return dishes;
+        return this.dishes;
     }
 
     // EFFECTS:

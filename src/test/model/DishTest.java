@@ -1,14 +1,13 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Dishes.Dish;
-import model.Dishes.Potlucker;
-import model.Dishes.CategoryName;
+import model.Potluck.CategoryName;
+import model.Potluck.Dish;
+import model.Potluck.Potlucker;
 
 public class DishTest {
     private Dish testDish1; 
@@ -18,10 +17,11 @@ public class DishTest {
     
     @BeforeEach
     void runBefore() {
-        testDish1 = new Dish("Fries", testPotlucker2, CategoryName.APPETIZER, 2);
-        testDish2 = new Dish("Vodka", testPotlucker1, CategoryName.DRINK, 4);
         testPotlucker1 = new Potlucker("Jenise");
         testPotlucker2 = new Potlucker("Abby");
+        testDish1 = new Dish("Fries", testPotlucker2, CategoryName.APPETIZER, 2);
+        testDish2 = new Dish("Vodka", testPotlucker1, CategoryName.DRINK, 4);
+     
 
     }
 
@@ -34,7 +34,7 @@ public class DishTest {
     }
 
     @Test
-    void testSetServingSize(int servingSize) {
+    void testSetServingSize() {
         testDish1.setServingSize(9);
         assertEquals(9, testDish1.getServingSize());
         testDish1.setServingSize(0);
@@ -43,7 +43,7 @@ public class DishTest {
 
     @Test 
     void testCreateLabel() {
-        assertEquals("Fries (APPETIZER) - 2 servings. Brought by Abby.", testDish1.createLabel());
-        assertEquals("Vodka (DRINK) - 4 servings. Brought by Jenise.", testDish2.createLabel());
+        assertEquals("Fries (APPETIZER) - 2 serving(s). Brought by Abby.", testDish1.createLabel());
+        assertEquals("Vodka (DRINK) - 4 serving(s). Brought by Jenise.", testDish2.createLabel());
     }
 }

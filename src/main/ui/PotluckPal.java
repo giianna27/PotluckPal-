@@ -1,12 +1,10 @@
 package ui;
 
-import model.Dishes.*;
-
-import java.sql.Date;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import model.Potluck.*;
 
 // A potluck application that allows users to plan potlucks 
 public class PotluckPal {
@@ -57,6 +55,7 @@ public class PotluckPal {
         System.out.println("\np -> View Potluckers");
         System.out.println("\nc -> View Categories");
         System.out.println("\nd -> View Dishes");
+        System.out.println("\nq -> Quit PotluckPal");
     }
 
     // MODIFIES: this
@@ -241,8 +240,10 @@ public class PotluckPal {
         }
     }
 
+    // TODO: ask TA about method length 
     // MODIFIES: this
     // EFFECTS: creates a new dish
+    //@SuppressWarnings("methodlength")
     public void createNewDish() {
         System.out.println("\nPlease give your dish a name:");
         String dishName = input.nextLine().trim();
@@ -299,7 +300,6 @@ public class PotluckPal {
         potlucker.addDishToPotlucker(dish);
 
         System.out.println("\n" + dishName + " has been added to the potluck!");
-
     }
 
     // EFFECTS: prints out a line of dashes to act as a divider

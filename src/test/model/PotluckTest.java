@@ -5,14 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.util.List;
+import model.Potluck.Category;
+import model.Potluck.CategoryName;
+import model.Potluck.Dish;
+import model.Potluck.Potluck;
+import model.Potluck.Potlucker;
 
-import model.Dishes.Category;
-import model.Dishes.CategoryName;
-import model.Dishes.Dish;
-import model.Dishes.Potluck;
-import model.Dishes.Potlucker;
+import java.time.LocalDate;
 
 public class PotluckTest {
     private Potlucker testPotlucker1;
