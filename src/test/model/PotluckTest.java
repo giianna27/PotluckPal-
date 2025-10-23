@@ -13,6 +13,9 @@ import model.Potluck.Potlucker;
 
 import java.time.LocalDate;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class PotluckTest {
     private Potlucker testPotlucker1;
     private Potlucker testPotlucker2;

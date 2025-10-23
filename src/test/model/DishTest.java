@@ -9,6 +9,9 @@ import model.Potluck.CategoryName;
 import model.Potluck.Dish;
 import model.Potluck.Potlucker;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class DishTest {
     private Dish testDish1; 
     private Dish testDish2;

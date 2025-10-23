@@ -1,11 +1,18 @@
 package ui;
 
+import model.Potluck.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
-import model.Potluck.*;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 // A potluck application that allows users to plan potlucks 
 public class PotluckPal {
     private Potluck potluck;
@@ -55,6 +62,8 @@ public class PotluckPal {
         System.out.println("\np -> View Potluckers");
         System.out.println("\nc -> View Categories");
         System.out.println("\nd -> View Dishes");
+        System.out.println("\ns -> Save Potluck to file ");
+        System.out.println("\nl -> Load Potluck from file ");
         System.out.println("\nq -> Quit PotluckPal");
     }
 
@@ -122,6 +131,10 @@ public class PotluckPal {
             displayCategories();
         } else if (command.equals("d")) {
             displayDishes();
+        } else if (command.equals("s")) {
+            savePotluck();
+        } else if (command.equals("l")) {
+            loadPotluck();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -240,10 +253,10 @@ public class PotluckPal {
         }
     }
 
-    // TODO: ask TA about method length 
+    // TODO: ask TA about method length
     // MODIFIES: this
     // EFFECTS: creates a new dish
-    //@SuppressWarnings("methodlength")
+    // @SuppressWarnings("methodlength")
     public void createNewDish() {
         System.out.println("\nPlease give your dish a name:");
         String dishName = input.nextLine().trim();
@@ -261,7 +274,6 @@ public class PotluckPal {
             System.out.println("\nPlease give your dish a name:");
             dishName = input.nextLine().trim();
         }
-    
 
         System.out.println("\nPlease enter the name of the potlucker who is bringing this dish:");
         String potluckerName = this.input.nextLine();
@@ -300,6 +312,16 @@ public class PotluckPal {
         potlucker.addDishToPotlucker(dish);
 
         System.out.println("\n" + dishName + " has been added to the potluck!");
+    }
+
+    // EFFECTS: saves the potluck to file
+    private void savePotluck() {
+        //stub
+    }
+
+    // EFFECTS loads the potluck from file
+    private void loadPotluck() {
+        //stub
     }
 
     // EFFECTS: prints out a line of dashes to act as a divider

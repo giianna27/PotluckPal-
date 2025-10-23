@@ -1,0 +1,62 @@
+{
+    "name": "My Potluck",
+    "date": "2025-11-11",
+    "categories": [
+        {
+            "name": "APPETIZER",
+            "dishes": [
+                {
+                    "name": "Dumplings"
+                },
+                {
+                    "name": "Noodles"
+                }
+            ]
+        },
+        {
+            "name": "DESSERT",
+            "dishes": [
+                {
+                    "name": "Ice Cream"
+                },
+                {
+                    "name": "Cookies"
+                }
+            ]
+        }
+    ],
+    "potluckers": [
+        {
+            "name": "Gianna"
+        },
+        {
+            "name": "Emily"
+        }
+    ],
+    "dishes": [
+        {
+            "name":"Dumplings",
+            "potlucker": "Gianna",
+            "categoryName": "APPETIZER",
+            "servingSize": 4
+        },
+        {
+            "name":"Noodles",
+            "potlucker": "Emily",
+            "categoryName": "APPETIZER",
+            "servingSize": 4
+        },
+        {
+            "name":"Ice Cream",
+            "potlucker": "Gianna",
+            "categoryName": "DESSERT",
+            "servingSize": 2
+        },
+        {
+            "name":"Cookies",
+            "potlucker": "Emily",
+            "categoryName": "DESSERT",
+            "servingSize": 2
+        }
+    ]
+}
