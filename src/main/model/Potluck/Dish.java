@@ -9,14 +9,23 @@ public class Dish {
 
     // REQUIRES: potlucker has a non-zero string length
     // EFFECTS: creates a dish with a name, an assigned potlucker, a category, and
-    // the number of people
-    // it serves
+    //          the number of people it serves; made to be added to potluck
     public Dish(String dishName, Potlucker potlucker, CategoryName categoryName, int servingSize) {
         this.dishName = dishName;
         this.potlucker = potlucker;
         this.categoryName = categoryName;
         this.servingSize = servingSize;
 
+    }
+
+    // EFFECTS: creates a dish with given name;
+    //          potlucker and categoryName are set to null, servingSize is set to 0
+    //          made to be displayed/added to categories  
+    public Dish(String dishName) {
+        this.dishName = dishName;
+        this.potlucker = null;
+        this.categoryName = null;
+        this.servingSize = 0;
     }
 
     // EFFECTS: creates a label for a dish that summarizes its information in one

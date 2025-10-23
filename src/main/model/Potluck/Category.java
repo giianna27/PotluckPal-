@@ -10,8 +10,8 @@ public class Category {
 
     // EFFECTS: categories are one of the seven defined in the CategoryName class
     // with a list of dishes that belong to it, initialized with empty list
-    public Category(CategoryName categoryName) {
-        this.categoryName = categoryName;
+    public Category(CategoryName name) {
+        this.categoryName = name;
         this.dishes = new ArrayList<Dish>();
     }
 
