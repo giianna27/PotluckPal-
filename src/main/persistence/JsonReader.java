@@ -75,10 +75,10 @@ public class JsonReader {
 
         // JSONArray dishesArray = jsonObject.getJSONArray("dishes");
         // for (Object json : dishesArray) {
-        //     JSONObject nextDish = (JSONObject) json;
-        //     String dishName = nextDish.getString("name");
-        //     Dish dish = new Dish(dishName);
-        //     category.addDish(dish);
+        // JSONObject nextDish = (JSONObject) json;
+        // String dishName = nextDish.getString("name");
+        // Dish dish = new Dish(dishName);
+        // category.addDish(dish);
         // }
 
         potluck.addCategory(category);
@@ -87,26 +87,26 @@ public class JsonReader {
     // MODIFIES: category
     // EFFECTS: parses dishes from JSON object and adds them to category
     // private void addDishesToCategory(Category category, JSONObject jsonObject) {
-    //     JSONArray jsonArray = jsonObject.getJSONArray("dishes");
-    //     for (Object json : jsonArray) {
-    //         JSONObject nextDish = (JSONObject) json;
-    //         addDishToCategory(category, nextDish);
-    //     }
+    // JSONArray jsonArray = jsonObject.getJSONArray("dishes");
+    // for (Object json : jsonArray) {
+    // JSONObject nextDish = (JSONObject) json;
+    // addDishToCategory(category, nextDish);
+    // }
     // }
 
     // MODIFIES: category
     // EFFECTS: parses a dish from JSON object and adds them to category
     // private void addDishToCategory(Category category, JSONObject jsonObject) {
-    //     String dishName = jsonObject.getString("name");
-    //     String potluckerName = jsonObject.getString("potlucker");
-    //     String catName = jsonObject.getString("categoryName");
-    //     int servingSize = jsonobject.getInt("servingSize");
+    // String dishName = jsonObject.getString("name");
+    // String potluckerName = jsonObject.getString("potlucker");
+    // String catName = jsonObject.getString("categoryName");
+    // int servingSize = jsonobject.getInt("servingSize");
 
-    //     Potlucker potlucker = new Potlucker(potluckerName);
-    //     CategoryName categoryName = CategoryName.valueOf(catName);
+    // Potlucker potlucker = new Potlucker(potluckerName);
+    // CategoryName categoryName = CategoryName.valueOf(catName);
 
-    //     Dish dish = new Dish(name, potlucker);
-    //     category.addDish(dish);
+    // Dish dish = new Dish(name, potlucker);
+    // category.addDish(dish);
     // }
 
     // MODIFIES: potluck

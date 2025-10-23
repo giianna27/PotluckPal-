@@ -18,9 +18,9 @@ public class PotluckPal {
     private Potluck potluck;
     private boolean keepGoing;
     private Scanner input;
-    private Potlucker potlucker;
-    private Dish dish;
-    private List<Dish> dishes;
+    // private Potlucker potlucker;
+    // private Dish dish;
+    // private List<Dish> dishes;
 
     public PotluckPal() {
         runPotluckPal();
