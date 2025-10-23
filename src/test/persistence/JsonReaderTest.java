@@ -29,7 +29,7 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderEmptyPotluck() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyPotluck");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyPotluck.json");
         try {
             Potluck potluck = reader.read();
             assertEquals("Empty Potluck", potluck.getPotluckName());
@@ -44,7 +44,7 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderGeneralPotluck() {
-        JsonReader reader = new JsonReader("./data/testReaderGeneralPotluck");
+        JsonReader reader = new JsonReader("./data/testReaderGeneralPotluck.json");
         try {
             Potluck potluck = reader.read();
             assertEquals("My Potluck", potluck.getPotluckName());
@@ -62,7 +62,7 @@ class JsonReaderTest extends JsonTest {
 
             Category dessert = categories.get(1);
             assertEquals(CategoryName.DESSERT, dessert.getCategory());
-            List<Dish> dessertDishes = appetizer.getDishes();
+            List<Dish> dessertDishes = dessert.getDishes();
             assertEquals(2, dessertDishes.size());
             assertEquals("Ice Cream", dessertDishes.get(0).getDishName());
             assertEquals("Cookies", dessertDishes.get(1).getDishName());

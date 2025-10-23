@@ -51,7 +51,7 @@ public class JsonReader {
 
         addCategories(potluck, jsonObject);
         addPotluckers(potluck, jsonObject);
-        addDishesToPotluck(potluck, jsonObject);
+        addDishes(potluck, jsonObject);
 
         return potluck;
     }
@@ -73,48 +73,55 @@ public class JsonReader {
         CategoryName categoryName = CategoryName.valueOf(name);
         Category category = new Category(categoryName);
 
-        JSONArray dishesArray = jsonObject.getJSONArray("dishes");
-        for (Object json : dishesArray) {
-            JSONObject nextDish = (JSONObject) json;
-            String dishName = nextDish.getString("name");
-            Dish dish = new Dish(dishName);
-            category.addDish(dish);
-        }
+        // JSONArray dishesArray = jsonObject.getJSONArray("dishes");
+        // for (Object json : dishesArray) {
+        //     JSONObject nextDish = (JSONObject) json;
+        //     String dishName = nextDish.getString("name");
+        //     Dish dish = new Dish(dishName);
+        //     category.addDish(dish);
+        // }
 
         potluck.addCategory(category);
     }
 
     // MODIFIES: category
     // EFFECTS: parses dishes from JSON object and adds them to category
-    private void addDishesToCategory(Category category, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("dishes");
-        for (Object json : jsonArray) {
-            JSONObject nextDish = (JSONObject) json;
-            addDishToCategory(category, nextDish);
-        }
-    }
+    // private void addDishesToCategory(Category category, JSONObject jsonObject) {
+    //     JSONArray jsonArray = jsonObject.getJSONArray("dishes");
+    //     for (Object json : jsonArray) {
+    //         JSONObject nextDish = (JSONObject) json;
+    //         addDishToCategory(category, nextDish);
+    //     }
+    // }
 
     // MODIFIES: category
     // EFFECTS: parses a dish from JSON object and adds them to category
-    private void addDishToCategory(Category category, JSONObject jsonObject) {
-        String dishName = jsonObject.getString("name");
-        Dish dish = new Dish(dishName);
-        category.addDish(dish);
-    }
+    // private void addDishToCategory(Category category, JSONObject jsonObject) {
+    //     String dishName = jsonObject.getString("name");
+    //     String potluckerName = jsonObject.getString("potlucker");
+    //     String catName = jsonObject.getString("categoryName");
+    //     int servingSize = jsonobject.getInt("servingSize");
+
+    //     Potlucker potlucker = new Potlucker(potluckerName);
+    //     CategoryName categoryName = CategoryName.valueOf(catName);
+
+    //     Dish dish = new Dish(name, potlucker);
+    //     category.addDish(dish);
+    // }
 
     // MODIFIES: potluck
     // EFFECTS: parses top-level "dishes" array and assigns to categories
-    private void addDishesToPotluck(Potluck potluck, JSONObject jsonObject) {
+    private void addDishes(Potluck potluck, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("dishes");
         for (Object json : jsonArray) {
             JSONObject nextDish = (JSONObject) json;
-            addDishToPotluck(potluck, nextDish);
+            addDish(potluck, nextDish);
         }
     }
 
     // MODIFIES: potluck
     // EFFECTS: parses one top-level dish, ensures cateogry exists, links it
-    private void addDishToPotluck(Potluck potluck, JSONObject dishJson) {
+    private void addDish(Potluck potluck, JSONObject dishJson) {
         String name = dishJson.getString("name");
         String potluckerName = dishJson.getString("potlucker");
         String catName = dishJson.getString("categoryName");
@@ -124,7 +131,6 @@ public class JsonReader {
         CategoryName categoryName = CategoryName.valueOf(catName);
 
         Dish dish = new Dish(name, potlucker, categoryName, servingSize);
-        potluck.addDish(dish);
 
         Category category = findCategory(potluck, categoryName);
         if (category != null) {
