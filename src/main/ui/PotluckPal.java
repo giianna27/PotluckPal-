@@ -5,7 +5,6 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Scanner;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -15,14 +14,19 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 @ExcludeFromJacocoGeneratedReport
 // A potluck application that allows users to plan potlucks
 public class PotluckPal {
+    private static final String JSON_STORE = "./data/potluck.json";
     private Potluck potluck;
     private boolean keepGoing;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
     // private Potlucker potlucker;
     // private Dish dish;
     // private List<Dish> dishes;
 
-    public PotluckPal() {
+    public PotluckPal() throws FileNotFoundException {
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runPotluckPal();
 
     }
@@ -82,6 +86,7 @@ public class PotluckPal {
         printDivider();
 
         System.out.println("Press p to create a new potluck event.");
+        System.out.println("\nPress l to load previously created potluck event.");
         String command = this.input.nextLine();
         processLandingPageCommand(command);
     }
@@ -90,6 +95,8 @@ public class PotluckPal {
     public void processLandingPageCommand(String command) {
         if (command.equals("p")) {
             createNewPotluck();
+        } else if (command.equals("l")) {
+            loadPotluck();
         }
     }
 
@@ -310,18 +317,40 @@ public class PotluckPal {
         Dish dish = new Dish(dishName, potlucker, categoryName, servingSize);
         this.potluck.addDish(dish);
         potlucker.addDishToPotlucker(dish);
+        // Category category = new Category(categoryName);
+        // category.addDish(dish);
 
         System.out.println("\n" + dishName + " has been added to the potluck!");
     }
 
     // EFFECTS: saves the potluck to file
+    // Referenced from the JsonSerealization Demo
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
     private void savePotluck() {
-        // stub
+        try {
+            jsonWriter.open();
+            jsonWriter.write(potluck);
+            jsonWriter.close();
+            System.out.println("Saved " + potluck.getPotluckName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
+    // MODIFIES: this
     // EFFECTS loads the potluck from file
+    // Referenced from the JsonSerealization Demo
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
     private void loadPotluck() {
-        // stub
+        if (potluck == null) {
+            System.out.println("No previous potluck has been created.");
+        }
+        try {
+            potluck = jsonReader.read();
+            System.out.println("Loaded " + potluck.getPotluckName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 
     // EFFECTS: prints out a line of dashes to act as a divider

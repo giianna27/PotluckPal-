@@ -37,13 +37,16 @@ public class CategoryTest {
     void testConstructor() {
         assertEquals(CategoryName.APPETIZER, dishesAppetizers.getCategory());
         assertTrue(dishesDrinks.getDishes().isEmpty());
-        
+        assertEquals(0, dishesAppetizers.getNumDishes());
+        assertEquals(0, dishesDrinks.getNumDishes());
+
     }
+
     @Test
     void testAddDish() {
         dishesAppetizers.addDish(testDish1);
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
-        
+
         dishesAppetizers.addDish(testDish2);
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
         assertFalse(dishesAppetizers.getDishes().contains(testDish2));
@@ -57,6 +60,7 @@ public class CategoryTest {
         assertEquals(testDish1, dishesAppetizers.getDishes().get(0));
         dishesAppetizers.removeDish(testDish1);
         assertFalse(dishesAppetizers.getDishes().contains(testDish1));
+        dishesAppetizers.removeDish(testDish2);
 
         dishesDrinks.addDish(testDish2);
         dishesDrinks.addDish(testDish3);

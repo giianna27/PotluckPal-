@@ -42,6 +42,7 @@ public class PotluckTest {
         assertEquals(LocalDate.of(2025, 10, 31), potluck1.getDate());
         assertTrue(potluck1.getCategories().isEmpty());
         assertTrue(potluck1.getPotluckers().isEmpty());
+        assertEquals(0, potluck1.getNumDishesTotal());
     }
 
     @Test
@@ -79,6 +80,8 @@ public class PotluckTest {
         assertTrue(potluck1.getCategories().isEmpty());
         potluck1.addCategory(dishesAppetizers);
         assertEquals(dishesAppetizers, potluck1.getCategories().get(0));
+        potluck1.addCategory(dishesAppetizers);
+        assertEquals(1, potluck1.getCategories().size());
         potluck1.addCategory(dishesDrinks);
         assertEquals(dishesDrinks, potluck1.getCategories().get(1));
     }

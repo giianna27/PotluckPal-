@@ -25,7 +25,7 @@ public class Category {
     // MODIFIES: this
     // EFFECTS: adds a dish to the category
     public void addDish(Dish dish) {
-        if(dish.getCategory() == this.categoryName) {
+        if (dish.getCategory() == this.categoryName) {
             dishes.add(dish);
         }
     }
@@ -33,7 +33,7 @@ public class Category {
     // MODIFIES: this
     // EFFECTS: removes a dish from the category
     public void removeDish(Dish dish) {
-        if(dishes.contains(dish)) {
+        if (dishes.contains(dish)) {
             dishes.remove(dish);
         }
     }
@@ -49,7 +49,7 @@ public class Category {
         }
 
         return "Dish not found in this category.";
-        
+
     }
 
     // EFFECTS: checks if there are any dishes logged into a category, helps to
@@ -84,7 +84,7 @@ public class Category {
         return json;
     }
 
-    // EFFECTS: returns dishes in this category as a JSON array 
+    // EFFECTS: returns dishes in this category as a JSON array
     private JSONArray dishesToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Dish dish : dishes) {

@@ -1,0 +1,23 @@
+{
+    "name": "Test Potluck",
+    "date": "2025-11-11",
+    "categories": [
+        {
+            "name": "APPETIZER",
+            "dishes": []
+        }
+    ],
+    "potluckers": [
+        {
+            "name" : "Gianna"
+        }
+    ],
+    "dishes": [
+        {
+            "name": "Ice Cream",
+            "potlucker": "Gianna",
+            "categoryName": "DESSERT",
+            "servingSize": 2
+        }
+    ]
+}

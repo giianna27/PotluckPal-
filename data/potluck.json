@@ -1,0 +1,15 @@
+{
+    "date": "2025-11-11",
+    "potluckers": [{"name": "Gianna"}],
+    "name": "Gianna's Potluck",
+    "dishes": [{
+        "potlucker": "Gianna",
+        "name": "Dish",
+        "categoryName": "DESSERT",
+        "servingSize": 1
+    }],
+    "categories": [{
+        "name": "DESSERT",
+        "dishes": []
+    }]
+}

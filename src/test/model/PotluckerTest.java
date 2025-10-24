@@ -24,7 +24,6 @@ public class PotluckerTest {
     // private Potluck potluck1;
     private Dish testDish1;
     private Dish testDish2;
- 
 
     @BeforeEach
     void runBefore() {
@@ -69,7 +68,7 @@ public class PotluckerTest {
         assertTrue(testPotlucker1.attendance());
     }
 
-    @Test 
+    @Test
     void testCancelAttendance() {
         assertFalse(testPotlucker1.attendance());
         testPotlucker1.cancelAttendance();

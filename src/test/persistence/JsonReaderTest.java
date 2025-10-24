@@ -104,4 +104,16 @@ class JsonReaderTest extends JsonTest {
         }
     }
 
+    @Test
+    void testReaderDishWithInvalidCategory() {
+        try {
+            JsonReader reader = new JsonReader("./data/testReaderInvalidCategory.json");
+            Potluck potluck = reader.read();
+
+            assertTrue(potluck.getDishes().size() < 4);
+        } catch (IOException e) {
+            fail("Couldn't read from file");
+        }
+    }
+
 }
