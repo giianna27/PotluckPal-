@@ -260,14 +260,34 @@ public class PotluckPal {
         }
     }
 
-    // TODO: ask TA about method length
     // MODIFIES: this
     // EFFECTS: creates a new dish
-    // @SuppressWarnings("methodlength")
     public void createNewDish() {
+        String dishName = getDishNameFromUser();
+        if (dishName == null)
+            return;
+
+        Potlucker potlucker = getPotluckerForDish();
+        if (potlucker == null)
+            return;
+
+        CategoryName categoryName = getCategoryForDish();
+
+        int servingSize = getServingSize();
+
+        Dish dish = new Dish(dishName, potlucker, categoryName, servingSize);
+        this.potluck.addDish(dish);
+        potlucker.addDishToPotlucker(dish);
+
+        System.out.println("\n" + dishName + " has been added to the potluck!");
+
+    }
+
+    // EFFECTS: gets dish name from user, checks for duplicates, returns null if
+    // duplicate
+    private String getDishNameFromUser() {
         System.out.println("\nPlease give your dish a name:");
         String dishName = input.nextLine().trim();
-
         boolean repeatDish = false;
 
         for (Dish dish : this.potluck.getDishes()) {
@@ -276,25 +296,31 @@ public class PotluckPal {
                 System.out.println("\nThis item already exists in this potluck -- maybe bring something different?");
             }
         }
-
         if (repeatDish) {
             System.out.println("\nPlease give your dish a name:");
             dishName = input.nextLine().trim();
         }
 
+        return dishName;
+    }
+
+    // EFFECTS: gets potlucker from user input, returns error message if not found
+    private Potlucker getPotluckerForDish() {
         System.out.println("\nPlease enter the name of the potlucker who is bringing this dish:");
         String potluckerName = this.input.nextLine();
 
         Potlucker potlucker = this.potluck.findPotlucker(potluckerName);
         if (potlucker == null) {
             System.out.println("\nPotlucker not found. Please create the potlucker first.");
-            return;
         }
+        return potlucker;
+    }
 
+    // EFFECTS: gets category from user, creates if doesn't exist
+    private CategoryName getCategoryForDish() {
         System.out.println("\nPlease enter the name of the category this dish belongs to:");
         System.out.println("\nChoose from:");
         System.out.println("\nAPPETIZER, MAIN_COURSE, DESSERT, DRINK, SNACK, TABLEWARE, OTHER");
-
         String categoryInput = this.input.nextLine().trim().toUpperCase();
         CategoryName categoryName = CategoryName.valueOf(categoryInput);
 
@@ -302,7 +328,6 @@ public class PotluckPal {
         for (Category category : this.potluck.getCategories()) {
             if (category.getCategory() == categoryName) {
                 categoryExists = true;
-                break;
             }
         }
 
@@ -310,17 +335,13 @@ public class PotluckPal {
             Category category = new Category(categoryName);
             this.potluck.addCategory(category);
         }
+        return categoryName;
+    }
 
+    // EFFECTS: gets serving size from user
+    private int getServingSize() {
         System.out.println("\nPlease enter the serving size (integer) for this dish:");
-        int servingSize = Integer.parseInt(this.input.nextLine().trim());
-
-        Dish dish = new Dish(dishName, potlucker, categoryName, servingSize);
-        this.potluck.addDish(dish);
-        potlucker.addDishToPotlucker(dish);
-        // Category category = new Category(categoryName);
-        // category.addDish(dish);
-
-        System.out.println("\n" + dishName + " has been added to the potluck!");
+        return Integer.parseInt(this.input.nextLine().trim());
     }
 
     // EFFECTS: saves the potluck to file

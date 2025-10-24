@@ -26,7 +26,7 @@ with friends and they come in so many different forms that I know a lot of peopl
 
 ## User Stories
 - As a User, I want to be able to add a dish to a certain category 
-- As a User, I want to be able to add a dish to the list of dishes a person is bringing. 
+- As a User, I want to be able to add a dish to the list of dishes in the whole potluck. 
 - As a User, I want to be able to view a list of dishes that are part of a certain category. 
 - As a User, I want to check if a dish is already in the list of all dishes. 
 - As a User, I want to check if a category has any dishes

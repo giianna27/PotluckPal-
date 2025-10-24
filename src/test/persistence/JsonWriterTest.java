@@ -3,13 +3,15 @@ package persistence;
 import model.Potluck.*;
 import org.junit.jupiter.api.Test;
 
-import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-
 import java.io.IOException;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+// Referenced from the JsonSerealization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 @ExcludeFromJacocoGeneratedReport
 class JsonWriterTest extends JsonTest {
 

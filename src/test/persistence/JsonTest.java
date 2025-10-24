@@ -8,7 +8,6 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Referenced from the JsonSerealization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
-
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
 

@@ -12,7 +12,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 // Referenced from the JsonSerealization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
-
 @ExcludeFromJacocoGeneratedReport
 class JsonReaderTest extends JsonTest {
 
