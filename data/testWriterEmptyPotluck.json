@@ -1,7 +1,7 @@
 {
-    "name": "Empty Potluck",
     "date": "2025-11-11",
-    "categories": [],
     "potluckers": [],
-    "dishes": []
+    "name": "Empty Potluck",
+    "dishes": [],
+    "categories": []
 }

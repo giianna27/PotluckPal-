@@ -33,13 +33,13 @@ public class PotluckTest {
         testDish2 = new Dish("Vodka", testPotlucker1, CategoryName.DRINK, 4);
         dishesAppetizers = new Category(CategoryName.APPETIZER);
         dishesDrinks = new Category(CategoryName.DRINK);
-        potluck1 = new Potluck("Halloween Potluck", LocalDate.of(2025,10,31));
+        potluck1 = new Potluck("Halloween Potluck", LocalDate.of(2025, 10, 31));
     }
 
     @Test
     void testConstructor() {
         assertEquals("Halloween Potluck", potluck1.getPotluckName());
-        assertEquals(LocalDate.of(2025,10,31), potluck1.getDate());
+        assertEquals(LocalDate.of(2025, 10, 31), potluck1.getDate());
         assertTrue(potluck1.getCategories().isEmpty());
         assertTrue(potluck1.getPotluckers().isEmpty());
     }
@@ -68,10 +68,10 @@ public class PotluckTest {
 
     @Test
     void testSetDate() {
-        potluck1.setDate(LocalDate.of(2030,10,31));
-        assertEquals(LocalDate.of(2030,10,31), potluck1.getDate());
+        potluck1.setDate(LocalDate.of(2030, 10, 31));
+        assertEquals(LocalDate.of(2030, 10, 31), potluck1.getDate());
         potluck1.setDate(LocalDate.of(2000, 10, 31));
-        assertEquals(LocalDate.of(2030,10,31), potluck1.getDate());
+        assertEquals(LocalDate.of(2030, 10, 31), potluck1.getDate());
     }
 
     @Test
@@ -104,12 +104,12 @@ public class PotluckTest {
         assertTrue(potluck1.getPotluckers().isEmpty());
         potluck1.addPotlucker(testPotlucker1);
         assertEquals(testPotlucker1, potluck1.getPotluckers().get(0));
-        potluck1.removePotlucker(testPotlucker1);   
+        potluck1.removePotlucker(testPotlucker1);
         assertFalse(potluck1.getPotluckers().contains(testPotlucker1));
         assertTrue(potluck1.getPotluckers().isEmpty());
         potluck1.addPotlucker(testPotlucker1);
         potluck1.addPotlucker(testPotlucker2);
-        potluck1.removePotlucker(testPotlucker1);  
+        potluck1.removePotlucker(testPotlucker1);
         assertFalse(potluck1.getPotluckers().contains(testPotlucker1));
         assertEquals(testPotlucker2, potluck1.getPotluckers().get(0));
     }

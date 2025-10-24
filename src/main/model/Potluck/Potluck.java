@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 // Represents a potluck event with a name, date, guest list of Potluckers, and list of Categories  
 public class Potluck {
     private String potluckName;
@@ -58,8 +61,42 @@ public class Potluck {
         return null;
     }
 
-    public String getPotluckName() {
-        return this.potluckName;
+    // EFFECTS: returns this potluck as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", potluckName);
+        json.put("date", date.toString());
+        json.put("categories", categoriesToJson());
+        json.put("potluckers", potluckersToJson());
+        json.put("dishes", dishesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns categories in this potluck as a JSON array
+    private JSONArray categoriesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Category category : categories) {
+            jsonArray.put(category.toJson());
+        }
+        return jsonArray;
+    }
+
+    // EFFECTS: returns categories in this potluck as a JSON array
+    private JSONArray potluckersToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Potlucker potlucker : potluckers) {
+            jsonArray.put(potlucker.toJson());
+        }
+        return jsonArray;
+    }
+
+    // EFFECTS: returns dishes in this potluck as a JSON array
+    private JSONArray dishesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Dish dish : dishes) {
+            jsonArray.put(dish.toJson());
+        }
+        return jsonArray;
     }
 
     // REQUIRES: potluck name must be a non-zero string length
@@ -68,6 +105,10 @@ public class Potluck {
         if (potluckName != "") {
             this.potluckName = potluckName;
         }
+    }
+
+    public String getPotluckName() {
+        return this.potluckName;
     }
 
     public LocalDate getDate() {

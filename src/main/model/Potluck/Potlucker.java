@@ -3,6 +3,8 @@ package model.Potluck;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONObject;
+
 //Represents a potlucker who is an attendee at the potluck. Potluckers have a name. 
 public class Potlucker {
     private String potluckerName;
@@ -55,5 +57,12 @@ public class Potlucker {
 
     public List<Dish> getPotluckerDishes() {
         return this.potluckerDishes;
+    }
+
+    // EFFECTS: returns this potlucker as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", potluckerName);
+        return json;
     }
 }

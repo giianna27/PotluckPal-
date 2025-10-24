@@ -1,5 +1,7 @@
 package model.Potluck;
 
+import org.json.JSONObject;
+
 // Represents a dish having a category, a potlucker (string) who is bringing the dish 
 public class Dish {
     private String dishName;
@@ -85,6 +87,16 @@ public class Dish {
         if (servingSize > 0) {
             this.servingSize = servingSize;
         }
+    }
+
+    // EFFECTS: returns this dish as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", dishName);
+        json.put("potlucker", potlucker.getPotluckerName());
+        json.put("categoryName", categoryName.toString());
+        json.put("servingSize", servingSize);
+        return json;
     }
 
 }

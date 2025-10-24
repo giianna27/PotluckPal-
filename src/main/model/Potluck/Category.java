@@ -3,6 +3,11 @@ package model.Potluck;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.JsonReader;
+
 //Represents a list of dishes that belong to a category  
 public class Category {
     private CategoryName categoryName;
@@ -69,5 +74,24 @@ public class Category {
     // EFFECTS:
     public int getNumDishes() {
         return dishes.size();
+    }
+
+    // EFFECTS: returns this category as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", categoryName.toString());
+        json.put("dishes", dishesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns dishes in this category as a JSON array 
+    private JSONArray dishesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Dish dish : dishes) {
+            JSONObject dishJson = new JSONObject();
+            dishJson.put("name", dish.getDishName());
+            jsonArray.put(dishJson);
+        }
+        return jsonArray;
     }
 }

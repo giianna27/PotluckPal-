@@ -51,7 +51,7 @@ class JsonWriterTest extends JsonTest {
             Potluck potluck = new Potluck("My Potluck", LocalDate.parse("2025-11-11"));
 
             Category appetizer = new Category(CategoryName.APPETIZER);
-            Category dessert = new Category(CategoryName.APPETIZER);
+            Category dessert = new Category(CategoryName.DESSERT);
             potluck.addCategory(appetizer);
             potluck.addCategory(dessert);
 

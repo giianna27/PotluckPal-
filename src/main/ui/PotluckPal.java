@@ -13,7 +13,7 @@ import java.io.IOException;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
-// A potluck application that allows users to plan potlucks 
+// A potluck application that allows users to plan potlucks
 public class PotluckPal {
     private Potluck potluck;
     private boolean keepGoing;
@@ -196,7 +196,7 @@ public class PotluckPal {
             System.out.println("\n--- Categories ---");
 
             for (Category category : this.potluck.getCategories()) {
-                System.out.println("- " + category.getCategory());
+                System.out.println("\n- " + category.getCategory());
             }
         }
 
@@ -316,12 +316,12 @@ public class PotluckPal {
 
     // EFFECTS: saves the potluck to file
     private void savePotluck() {
-        //stub
+        // stub
     }
 
     // EFFECTS loads the potluck from file
     private void loadPotluck() {
-        //stub
+        // stub
     }
 
     // EFFECTS: prints out a line of dashes to act as a divider
