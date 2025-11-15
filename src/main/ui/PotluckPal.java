@@ -264,12 +264,14 @@ public class PotluckPal {
     // EFFECTS: creates a new dish
     public void createNewDish() {
         String dishName = getDishNameFromUser();
-        if (dishName == null)
+        if (dishName == null) {
             return;
+        }
 
         Potlucker potlucker = getPotluckerForDish();
-        if (potlucker == null)
+        if (potlucker == null) {
             return;
+        }
 
         CategoryName categoryName = getCategoryForDish();
 

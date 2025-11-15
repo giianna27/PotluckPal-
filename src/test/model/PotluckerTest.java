@@ -29,9 +29,6 @@ public class PotluckerTest {
     void runBefore() {
         testPotlucker1 = new Potlucker("Jenise");
         testPotlucker2 = new Potlucker("Abby");
-        // dishesAppetizers = new Category(CategoryName.APPETIZER);
-        // dishesDrinks = new Category(CategoryName.DRINK);
-        // potluck1 = new Potluck("Halloween Potluck", LocalDate.of(2025,10,31));
         testDish1 = new Dish("Dumplings", testPotlucker1, CategoryName.APPETIZER, 5);
         testDish2 = new Dish("Nestea", testPotlucker2, CategoryName.DRINK, 4);
     }

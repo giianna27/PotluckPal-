@@ -6,7 +6,6 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.JsonReader;
 
 //Represents a list of dishes that belong to a category  
 public class Category {
