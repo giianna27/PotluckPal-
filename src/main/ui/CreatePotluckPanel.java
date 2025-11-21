@@ -55,12 +55,7 @@ public class CreatePotluckPanel extends JPanel {
         add(dateSpinner);
 
         createPotluckButton = new JButton("Create Potluck!");
-        createPotluckButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                handleCreatePotluck();
-            }
-        });
+        createPotluckButton.addActionListener(e -> handleCreatePotluck());
     }
 
     // EFFECTS: sets up the group layout

@@ -1,10 +1,13 @@
 package persistence;
 
-import model.Potluck.*;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.potluck.Category;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potlucker;
+import model.potluck.Potluck.*;
 
 // Referenced from the JsonSerealization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo

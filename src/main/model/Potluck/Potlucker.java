@@ -1,9 +1,11 @@
-package model.Potluck;
+package model.potluck;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONObject;
+
+import model.potluck.Dish;
 
 //Represents a potlucker who is an attendee at the potluck. Potluckers have a name. 
 public class Potlucker {

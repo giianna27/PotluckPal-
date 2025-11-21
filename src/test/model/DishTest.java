@@ -5,11 +5,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Potluck.CategoryName;
-import model.Potluck.Dish;
-import model.Potluck.Potlucker;
-
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potlucker;
 
 @ExcludeFromJacocoGeneratedReport
 public class DishTest {

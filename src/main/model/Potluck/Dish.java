@@ -1,4 +1,4 @@
-package model.Potluck;
+package model.potluck;
 
 import org.json.JSONObject;
 

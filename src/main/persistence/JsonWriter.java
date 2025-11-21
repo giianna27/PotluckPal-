@@ -1,9 +1,9 @@
 package persistence;
 
-import model.Potluck.Potluck;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import model.potluck.Potluck;
 
 import java.io.*;
 

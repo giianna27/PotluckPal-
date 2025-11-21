@@ -2,7 +2,9 @@ package ui;
 
 import javax.swing.*;
 
-import model.Potluck.Potluck;
+import model.potluck.Dish;
+import model.potluck.Potluck;
+import model.potluck.Potlucker;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -12,24 +14,33 @@ import java.awt.event.ActionEvent;
 // categories, and potluckers 
 public class MainScreenGUI extends JPanel {
     private Potluck potluck;
+    private PotluckGUI potluckGUI;
     private JPanel potluckInfoPanel;
     private JPanel potluckersInfoPanel;
     private JPanel categoriesPanel;
     private JPanel dishesPanel;
+    private JLabel displayPotluckInfo;
+    private Potlucker potlucker;
+    private JList<String> potluckerList;
+    private DefaultListModel<String> potluckerListModel;
+    private JComboBox<String> categoryList;
+    private DefaultListModel<String> dishListModel;
+    private JList<String> dishList;
 
-    public MainScreenGUI(Potluck potluck) {
+    public MainScreenGUI(PotluckGUI potluckGUI, Potluck potluck) {
+        this.potluckGUI = potluckGUI;
         this.potluck = potluck;
 
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
 
         makeTabs();
-
     }
 
     // Referenced from The Java Tutorials:
     // https://docs.oracle.com/javase/tutorial/uiswing/components/tabbedpane.html
-    // EFFECTS: makes the tabbedPane to view different pieces of information about the potluck event
+    // EFFECTS: makes the tabbedPane to view different pieces of information about
+    // the potluck event
     public void makeTabs() {
 
         JTabbedPane tabbedPane = new JTabbedPane();
@@ -38,24 +49,25 @@ public class MainScreenGUI extends JPanel {
         potluckInfoPanel = new JPanel();
         tabbedPane.addTab("Potluck Info", infoIcon, potluckInfoPanel,
                 "Displays Potluck Info");
+        displayPotluckInfo();
 
-        // potlucker tab - has save button
         ImageIcon potluckersIcon = resizeIcon("./data/friends.png", 20, 20);
         potluckersInfoPanel = new JPanel();
         tabbedPane.addTab("Potluckers", potluckersIcon, potluckersInfoPanel,
                 "Displays Potluckers");
+        displayPotluckersTab();
 
-        // categories tab
-        ImageIcon categoriesIcon = resizeIcon("./data/options-lines.png", 20, 20);
+        ImageIcon categoriesIcon = resizeIcon("./data/options-lines.png", 15, 15);
         categoriesPanel = new JPanel();
         tabbedPane.addTab("Categories", categoriesIcon, categoriesPanel,
                 "Displays Categories");
+        displayCategoriesTab();
 
-        // //dishes tab
         ImageIcon dishesIcon = resizeIcon("./data/dinner.png", 20, 20);
         dishesPanel = new JPanel();
         tabbedPane.addTab("Dishes", dishesIcon, dishesPanel,
                 "Displays Dishes");
+        displayDishesTab();
 
         add(tabbedPane, BorderLayout.CENTER);
     }
@@ -67,4 +79,143 @@ public class MainScreenGUI extends JPanel {
         Image scaled = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(scaled);
     }
+
+    // EFFECTS: displays inputted potluck info
+    public void displayPotluckInfo() {
+        displayPotluckInfo = new JLabel(potluck.getPotluckName() + " is happening on " + potluck.getDate() + "!");
+
+        displayPotluckInfo.setFont(new Font("Times New Roman", Font.BOLD, 18));
+        displayPotluckInfo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        displayPotluckInfo.setHorizontalAlignment(SwingConstants.CENTER);
+        displayPotluckInfo.setVerticalAlignment(SwingConstants.CENTER);
+
+        potluckInfoPanel.add(displayPotluckInfo);
+
+        JButton saveButton = new JButton("Save Potluck");
+        saveButton.setAlignmentX(Component.BOTTOM_ALIGNMENT);
+        saveButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                potluckGUI.saveCurrentPotluck();
+            }
+        });
+        potluckInfoPanel.setLayout(new BorderLayout());
+        potluckInfoPanel.add(displayPotluckInfo, BorderLayout.CENTER);
+        potluckInfoPanel.add(saveButton, BorderLayout.SOUTH);
+    }
+
+    // EFFECTS: displays info about potluckers on the potlucker tab
+    private void displayPotluckersTab() {
+
+        JButton createPotluckerButton = new JButton("Create Potlucker");
+        createPotluckerButton.setAlignmentX(Component.BOTTOM_ALIGNMENT);
+        createPotluckerButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        createPotluckerButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createNewPotlucker();
+            }
+        });
+        potluckersInfoPanel.setLayout(new BorderLayout());
+        // potluckersInfoPanel.add(displayPotluckInfo, BorderLayout.CENTER);
+        potluckersInfoPanel.add(createPotluckerButton, BorderLayout.SOUTH);
+
+        createPotluckerList();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays a list of potluckers in the potlucker tab with created
+    // potluckers
+    private void createPotluckerList() {
+        potluckerListModel = new DefaultListModel<>();
+
+        for (Potlucker p : potluck.getPotluckers()) {
+            potluckerListModel.addElement(p.getPotluckerName());
+        }
+
+        potluckerList = new JList<>(potluckerListModel);
+        potluckersInfoPanel.add(new JScrollPane(potluckerList));
+
+    }
+
+    // REQUIRES: potluckerName != null
+    // EFFECTS: creates a new potlucker and adds to list
+    private void createNewPotlucker() {
+        String potluckerName = JOptionPane.showInputDialog("What is the potlucker's name?");
+
+        if (potluckerName.isEmpty() || potluckerName == null) {
+            JOptionPane.showMessageDialog(this, "Potluckers can't have no name! Please enter a name.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        potlucker = new Potlucker(potluckerName);
+        potluck.addPotlucker(potlucker);
+        potluckerListModel.addElement(potluckerName);
+    }
+
+    // Referenced from The Java Tutorial "How to Use Combo Boxes":
+    // https://docs.oracle.com/javase/tutorial/uiswing/components/combobox.html
+    // EFFECTS: displays the categories tab
+    private void displayCategoriesTab() {
+        String[] categoryStrings = { "Snacks", "Appetizers", "Main Courses", "Desserts", "Drinks", "Tableware",
+                "Other" };
+
+        categoryList = new JComboBox<>(categoryStrings);
+        categoryList.setSelectedIndex(1);
+        categoryList.addActionListener(e -> showDishListForSelectedCategory());
+
+        dishListModel = new DefaultListModel<>();
+        dishList = new JList<>(dishListModel);
+
+        categoriesPanel.setLayout(new BorderLayout());
+        categoriesPanel.add(categoryList, BorderLayout.NORTH);
+        categoriesPanel.add(new JScrollPane(dishList), BorderLayout.CENTER);
+
+    }
+
+    // EFFECTS: displays the list of dishes in each category depending on selected
+    // category from combo box
+    private void showDishListForSelectedCategory() {
+        String selectedCategory = categoryList.getSelectedItem().toString().toUpperCase();
+
+        for (Dish dish : potluck.getDishes()) {
+            if (selectedCategory == dish.getCategory().toString().toUpperCase()) {
+                dishListModel.addElement(dish.getDishName());
+            }
+        }
+    }
+
+    // EFFECTS: displays the dishes tab with a full list of dishes and a button to create a new dish
+    private void displayDishesTab() {
+
+        JButton createDishButton = new JButton("Create Dish");
+        createDishButton.setAlignmentX(Component.BOTTOM_ALIGNMENT);
+        createDishButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        createDishButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createNewDish();
+            }
+        });
+        dishesPanel.setLayout(new BorderLayout());
+        dishesPanel.add(createDishButton, BorderLayout.SOUTH);
+
+        createDishList();
+
+    }
+
+    // EFFECTS: creates a new dish with a series of questions and inputs
+    private void createNewDish() {
+
+    }
+
+    // EFFECTS: creates a list of dishes that were added 
+    private void createDishList() {
+        
+    }
+
+
+
 }

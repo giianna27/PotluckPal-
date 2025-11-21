@@ -2,17 +2,18 @@ package ui;
 
 import javax.swing.*;
 
-import model.Potluck.Potluck;
+import model.potluck.Potluck;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDate;
 
-// displays the welcome page with options to create new potluck or load previously created potluck
+// Represents the welcome page with options to create new potluck or load previously created potluck
 public class PotluckGUI extends JFrame {
     private static final int WIDTH = 600;
     private static final int HEIGHT = 400;
@@ -32,7 +33,7 @@ public class PotluckGUI extends JFrame {
         setLocationRelativeTo(null);
         Window window = splashScreen();
 
-         try {
+        try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -52,11 +53,10 @@ public class PotluckGUI extends JFrame {
     // Splash screen references:
     // https://github.com/clairez308/RecipeHub.git
     // EFFECTS: creates a splash screen when PotluckPal is opened;
-
     private Window splashScreen() {
         JWindow window = new JWindow();
         window.getContentPane().add(
-                new JLabel(new ImageIcon("./data/splashScreen.png"))); 
+                new JLabel(new ImageIcon("./data/splashScreen.png")));
         window.setBackground(new java.awt.Color(253, 241, 247, 0));
 
         int width = 600;
@@ -70,7 +70,8 @@ public class PotluckGUI extends JFrame {
         return window;
     }
 
-    // EFFECTS: displays the welcome screen that allows users to either create a new potluck or load a previous one 
+    // EFFECTS: displays the welcome screen that allows users to either create a new
+    // potluck or load a previous one
     public void showWelcomeScreen() {
         JPanel welcomePanel = new JPanel();
         welcomePanel.setLayout(new BoxLayout(welcomePanel, BoxLayout.Y_AXIS));
@@ -80,42 +81,33 @@ public class PotluckGUI extends JFrame {
         JLabel titleLabel = new JLabel("Welcome to PotluckPal!");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 32));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
- 
+
         welcomePanel.add(titleLabel);
         welcomePanel.add(Box.createRigidArea(new Dimension(0, 50)));
- 
+
         JButton createPotluckButton = new JButton("Create New Potluck Event");
         createPotluckButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         createPotluckButton.setFont(new Font("Arial", Font.PLAIN, 18));
-        createPotluckButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                switchToCreateNewPotluck();
-            }
-        });
+        createPotluckButton.addActionListener(e -> switchToCreateNewPotluck());
 
         JButton loadButton = new JButton("Load Previous Potluck Event");
         loadButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         loadButton.setFont(new Font("Arial", Font.PLAIN, 18));
-        loadButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                loadPreviousPotluck();
-            }
-        });
-        
+        loadButton.addActionListener(e -> loadPreviousPotluck());
+
         welcomePanel.add(createPotluckButton);
         welcomePanel.add(Box.createRigidArea(new Dimension(0, 20)));
         welcomePanel.add(loadButton);
-        
+
         add(welcomePanel);
     }
 
-    // EFFECTS: switches to the page where info about a new potluck is collected and created 
+    // EFFECTS: switches to the page where info about a new potluck is collected and
+    // created
     private void switchToCreateNewPotluck() {
         getContentPane().removeAll();
         CreatePotluckPanel createPotluckPanel = new CreatePotluckPanel(this);
-    
+
         createPotluckPanel.setLayout(new BoxLayout(createPotluckPanel, BoxLayout.Y_AXIS));
         createPotluckPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
 
@@ -125,29 +117,58 @@ public class PotluckGUI extends JFrame {
 
         setVisible(true);
     }
-    
+
+    // EFFECTS: loads the previous potluck on file and brings user to the main screen with data from previous potluck
     private void loadPreviousPotluck() {
 
         try {
             potluck = jsonReader.read();
-            JOptionPane.showMessageDialog(this, String.format("Loaded your recipe collection from " + JSON_STORE));
+            JOptionPane.showMessageDialog(this, String.format("Loaded your potluck from " + JSON_STORE), "Loaded",
+                    JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException exception) {
             JOptionPane.showMessageDialog(null, String.format("Unable to read from file: " + JSON_STORE));
         }
+
+        getContentPane().removeAll();
+        MainScreenGUI mainScreenGUI = new MainScreenGUI(this, potluck);
+
+        add(mainScreenGUI);
+        revalidate();
+        repaint();
+
+        setVisible(true);
     }
 
+    // EFFECTS: saves the potluck to file
+    public void saveCurrentPotluck() {
+        System.out.println("saveCurrentPotluck called");
+
+        try {
+            jsonWriter.open();
+            jsonWriter.write(potluck);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(null, String.format("Saved potluck to " + JSON_STORE), "Saved",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(null, String.format("Unable to save potluck to " + JSON_STORE), "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // EFFECTS: creates a new instance of a potluck and brings user to the main
+    // screen
     public void createNewPotluck(String name, String dateString) {
-      
-            LocalDate date = LocalDate.parse(dateString);
-            potluck = new Potluck(name, date);
-            showMainScreen(); 
-        
+
+        LocalDate date = LocalDate.parse(dateString);
+        potluck = new Potluck(name, date);
+        showMainScreen();
+
     }
 
-    // EFFECTS: switches the frame to the main screen 
+    // EFFECTS: switches the frame to the main screen
     private void showMainScreen() {
         getContentPane().removeAll();
-        MainScreenGUI mainScreen = new MainScreenGUI(potluck);
+        MainScreenGUI mainScreen = new MainScreenGUI(this, potluck);
 
         mainScreen.setLayout(new BoxLayout(mainScreen, BoxLayout.Y_AXIS));
         mainScreen.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
@@ -156,7 +177,7 @@ public class PotluckGUI extends JFrame {
         revalidate();
         repaint();
 
-        setVisible(true);        
+        setVisible(true);
     }
 
 }

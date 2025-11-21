@@ -1,6 +1,5 @@
 package ui;
 
-import model.Potluck.*;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -10,6 +9,12 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.potluck.Category;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potluck;
+import model.potluck.Potlucker;
+import model.potluck.Potluck.*;
 
 @ExcludeFromJacocoGeneratedReport
 // A potluck application that allows users to plan potlucks
@@ -349,7 +354,7 @@ public class PotluckPal {
     // EFFECTS: saves the potluck to file
     // Referenced from the JsonSerealization Demo
     // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
-    private void savePotluck() {
+    public void savePotluck() {
         try {
             jsonWriter.open();
             jsonWriter.write(potluck);

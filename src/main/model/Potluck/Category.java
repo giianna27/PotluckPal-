@@ -1,4 +1,4 @@
-package model.Potluck;
+package model.potluck;
 
 import java.util.ArrayList;
 import java.util.List;

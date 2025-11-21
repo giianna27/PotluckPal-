@@ -1,7 +1,5 @@
 package persistence;
 
-import model.Potluck.*;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -10,6 +8,13 @@ import java.time.LocalDate;
 import java.util.stream.Stream;
 
 import org.json.*;
+
+import model.potluck.Category;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potluck;
+import model.potluck.Potlucker;
+import model.potluck.Potluck.*;
 
 // Referenced from the JsonSerealization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
@@ -83,31 +88,6 @@ public class JsonReader {
 
         potluck.addCategory(category);
     }
-
-    // MODIFIES: category
-    // EFFECTS: parses dishes from JSON object and adds them to category
-    // private void addDishesToCategory(Category category, JSONObject jsonObject) {
-    // JSONArray jsonArray = jsonObject.getJSONArray("dishes");
-    // for (Object json : jsonArray) {
-    // JSONObject nextDish = (JSONObject) json;
-    // addDishToCategory(category, nextDish);
-    // }
-    // }
-
-    // MODIFIES: category
-    // EFFECTS: parses a dish from JSON object and adds them to category
-    // private void addDishToCategory(Category category, JSONObject jsonObject) {
-    // String dishName = jsonObject.getString("name");
-    // String potluckerName = jsonObject.getString("potlucker");
-    // String catName = jsonObject.getString("categoryName");
-    // int servingSize = jsonobject.getInt("servingSize");
-
-    // Potlucker potlucker = new Potlucker(potluckerName);
-    // CategoryName categoryName = CategoryName.valueOf(catName);
-
-    // Dish dish = new Dish(name, potlucker);
-    // category.addDish(dish);
-    // }
 
     // MODIFIES: potluck
     // EFFECTS: parses top-level "dishes" array and assigns to categories

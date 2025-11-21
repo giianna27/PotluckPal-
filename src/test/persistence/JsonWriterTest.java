@@ -1,6 +1,5 @@
 package persistence;
 
-import model.Potluck.*;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -9,6 +8,12 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.potluck.Category;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potluck;
+import model.potluck.Potlucker;
+import model.potluck.Potluck.*;
 
 // Referenced from the JsonSerealization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo

@@ -1,32 +1,11 @@
 {
-    "date": "2025-11-11",
+    "date": "2025-11-20",
     "potluckers": [
-        {"name": "Gianna"},
-        {"name": "Emily"}
+        {"name": "gianna"},
+        {"name": "rin"},
+        {"name": "nhu"}
     ],
-    "name": "Gianna's Potluck",
-    "dishes": [
-        {
-            "potlucker": "Gianna",
-            "name": "Dish",
-            "categoryName": "DESSERT",
-            "servingSize": 1
-        },
-        {
-            "potlucker": "Emily",
-            "name": "Emily Dish",
-            "categoryName": "APPETIZER",
-            "servingSize": 2
-        }
-    ],
-    "categories": [
-        {
-            "name": "DESSERT",
-            "dishes": [{"name": "Dish"}]
-        },
-        {
-            "name": "APPETIZER",
-            "dishes": []
-        }
-    ]
+    "name": "potluck",
+    "dishes": [],
+    "categories": []
 }

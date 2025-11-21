@@ -1,9 +1,14 @@
 package persistence;
 
-import model.Potluck.*;
 import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.potluck.Category;
+import model.potluck.CategoryName;
+import model.potluck.Dish;
+import model.potluck.Potluck;
+import model.potluck.Potlucker;
+import model.potluck.Potluck.*;
 
 import java.io.IOException;
 import java.util.List;
