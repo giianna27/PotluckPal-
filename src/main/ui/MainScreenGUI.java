@@ -36,6 +36,7 @@ public class MainScreenGUI extends JPanel {
     private DefaultTableModel dishTableModel;
     private String inputServingSize;
     private Integer dishServingSize;
+    private CategoryName selectedCategoryName;
 
     // EFFECTS: constructs the main screen where users can navigate around their
     // potluck
@@ -59,13 +60,13 @@ public class MainScreenGUI extends JPanel {
 
         JTabbedPane tabbedPane = new JTabbedPane();
 
-        ImageIcon infoIcon = resizeIcon("./data/information-button.png", 20, 20);
+        ImageIcon infoIcon = resizeIcon("./data/information-button.png", 15, 15);
         potluckInfoPanel = new JPanel();
         tabbedPane.addTab("Potluck Info", infoIcon, potluckInfoPanel,
                 "Displays Potluck Info");
         displayPotluckInfo();
 
-        ImageIcon potluckersIcon = resizeIcon("./data/friends.png", 20, 20);
+        ImageIcon potluckersIcon = resizeIcon("./data/friends.png", 15, 15);
         potluckersInfoPanel = new JPanel();
         tabbedPane.addTab("Potluckers", potluckersIcon, potluckersInfoPanel,
                 "Displays Potluckers");
@@ -177,7 +178,9 @@ public class MainScreenGUI extends JPanel {
     // MODIFIES: this
     // EFFECTS: creates a new potlucker and adds to list
     private void createNewPotlucker() {
-        String potluckerName = JOptionPane.showInputDialog("What is the potlucker's name?");
+        ImageIcon icon = resizeIcon("./data/man.png", 30, 30);
+        String potluckerName = (String) JOptionPane.showInputDialog(null, "What is the potlucker's name?",
+                "Add Potlucker", JOptionPane.QUESTION_MESSAGE, icon, null, null);
 
         if (potluckerName.isEmpty() || potluckerName == null) {
             JOptionPane.showMessageDialog(this, "Potluckers can't have no name! Please enter a name.", "Error",
@@ -251,7 +254,9 @@ public class MainScreenGUI extends JPanel {
     // MODIFIES: this
     // EFFECTS: creates a new dish with a series of questions and inputs
     private void createNewDish() {
-        String dishName = JOptionPane.showInputDialog("What is the name of the dish or item?");
+        ImageIcon icon = resizeIcon("./data/rice-bowl-with-chopsticks.png", 30, 30);
+        String dishName = (String) JOptionPane.showInputDialog(null, "What is the name of the dish or item?",
+                "Add Dish", JOptionPane.PLAIN_MESSAGE, icon, null, null);
         if (dishName.isEmpty() || dishName == null) {
             JOptionPane.showMessageDialog(this, "Dishes can't have no name! Please enter a name.", "Error",
                     JOptionPane.ERROR_MESSAGE);
@@ -270,21 +275,26 @@ public class MainScreenGUI extends JPanel {
                 "Which potlucker is bringing this dish?",
                 "Select Potlucker", JOptionPane.PLAIN_MESSAGE, null, potluckerArray, potluckerArray[0]);
 
-        CategoryName[] categoryStrings = CategoryName.values();
-        CategoryName selectedCategoryName = (CategoryName) JOptionPane.showInputDialog(this,
-                "Choose a category this dish belongs to:",
-                "Select Category", JOptionPane.PLAIN_MESSAGE, null, categoryStrings, categoryStrings[0]);
-
         createNewDishServingSize();
 
         dish = new Dish(dishName, selectedPotlucker, selectedCategoryName, dishServingSize);
         potluck.addDish(dish);
         refreshDishTable();
     }
+
     // MODIFIES: this
-    // EFFECTS: prompts the user to input a serving size for the dish 
+    // EFFECTS: prompts the user to choose a category and input a serving size for the dish
     public void createNewDishServingSize() {
-        inputServingSize = JOptionPane.showInputDialog(this, "How many people does the size of the dish serve?");
+
+        CategoryName[] categoryStrings = CategoryName.values();
+        selectedCategoryName = (CategoryName) JOptionPane.showInputDialog(this,
+                "Choose a category this dish belongs to:",
+                "Select Category", JOptionPane.PLAIN_MESSAGE, null, categoryStrings, categoryStrings[0]);
+
+        ImageIcon icon = resizeIcon("./data/users-group.png", 30, 30);
+        inputServingSize = (String) JOptionPane.showInputDialog(this,
+                "How many people does the size of the dish serve?",
+                "Dish Serving Size", JOptionPane.PLAIN_MESSAGE, icon, null, null);
         try {
             dishServingSize = Integer.parseInt(inputServingSize);
         } catch (NumberFormatException e) {
@@ -323,5 +333,4 @@ public class MainScreenGUI extends JPanel {
     private void quit() {
         potluckGUI.dispose();
     }
-
 }

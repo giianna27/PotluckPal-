@@ -33,3 +33,12 @@ with friends and they come in so many different forms that I know a lot of peopl
 - As a User, I want to create a Potluck event where people can add themselves as an attendee and add the dishes they plan to bring
 - As a User, I want to be have the option to save the data I stored in a Potluck to file
 - As a User, I want to be have the option to reload and resume the Potluck that I created earlier  
+
+# Instructions for End User
+
+- You can view the panel that displays the Xs that have already been added to the Y by...
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by...
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by...
+- You can locate my visual component by running the application to see the splash screen and navigating to the main screen to see the icons on the tabs and option panes when creating new Potluckers and new Dishes
+- You can save the state of my application by clicking the "Save Potluck" button at the bottom of the screen in the "Potluck Info" tab 
+- You can reload the state of my application by clicking the "Load Potluck" button on the welcome page that appears after the splash screen upon opening the app
