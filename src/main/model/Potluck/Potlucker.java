@@ -61,6 +61,11 @@ public class Potlucker {
         return this.potluckerDishes;
     }
 
+    @Override
+    public String toString(){
+        return potluckerName;
+    }
+
     // EFFECTS: returns this potlucker as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

@@ -2,12 +2,15 @@ package ui;
 
 import javax.swing.*;
 
+import model.potluck.CategoryName;
 import model.potluck.Dish;
 import model.potluck.Potluck;
 import model.potluck.Potlucker;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 import java.awt.event.ActionEvent;
 
 // represents the main screen where users can access info about the potluck and add dishes, 
@@ -23,9 +26,13 @@ public class MainScreenGUI extends JPanel {
     private Potlucker potlucker;
     private JList<String> potluckerList;
     private DefaultListModel<String> potluckerListModel;
-    private JComboBox<String> categoryList;
+    private JComboBox<CategoryName> categoryList;
     private DefaultListModel<String> dishListModel;
     private JList<String> dishList;
+    private DefaultListModel<String> allDishListModel;
+    private JList<String> allDishList;
+    private Dish dish;
+    private List<String> potluckerOptions;
 
     public MainScreenGUI(PotluckGUI potluckGUI, Potluck potluck) {
         this.potluckGUI = potluckGUI;
@@ -159,11 +166,10 @@ public class MainScreenGUI extends JPanel {
     // https://docs.oracle.com/javase/tutorial/uiswing/components/combobox.html
     // EFFECTS: displays the categories tab
     private void displayCategoriesTab() {
-        String[] categoryStrings = { "Snacks", "Appetizers", "Main Courses", "Desserts", "Drinks", "Tableware",
-                "Other" };
+        CategoryName[] categoryStrings = CategoryName.values();
 
         categoryList = new JComboBox<>(categoryStrings);
-        categoryList.setSelectedIndex(1);
+        categoryList.setSelectedIndex(0);
         categoryList.addActionListener(e -> showDishListForSelectedCategory());
 
         dishListModel = new DefaultListModel<>();
@@ -172,22 +178,25 @@ public class MainScreenGUI extends JPanel {
         categoriesPanel.setLayout(new BorderLayout());
         categoriesPanel.add(categoryList, BorderLayout.NORTH);
         categoriesPanel.add(new JScrollPane(dishList), BorderLayout.CENTER);
-
+        categoriesPanel.add(dishList);
     }
 
     // EFFECTS: displays the list of dishes in each category depending on selected
     // category from combo box
     private void showDishListForSelectedCategory() {
-        String selectedCategory = categoryList.getSelectedItem().toString().toUpperCase();
+        dishListModel.clear();
+        
+        CategoryName selectedCategory = (CategoryName) categoryList.getSelectedItem();
 
         for (Dish dish : potluck.getDishes()) {
-            if (selectedCategory == dish.getCategory().toString().toUpperCase()) {
+            if (dish.getCategory() == selectedCategory) {
                 dishListModel.addElement(dish.getDishName());
             }
         }
     }
 
-    // EFFECTS: displays the dishes tab with a full list of dishes and a button to create a new dish
+    // EFFECTS: displays the dishes tab with a full list of dishes and a button to
+    // create a new dish
     private void displayDishesTab() {
 
         JButton createDishButton = new JButton("Create Dish");
@@ -203,19 +212,61 @@ public class MainScreenGUI extends JPanel {
         dishesPanel.add(createDishButton, BorderLayout.SOUTH);
 
         createDishList();
+        
 
     }
 
     // EFFECTS: creates a new dish with a series of questions and inputs
     private void createNewDish() {
+        String dishName = JOptionPane.showInputDialog("What is the name of the dish or item?");
+        if (dishName.isEmpty() || dishName == null) {
+            JOptionPane.showMessageDialog(this, "Dishes can't have no name! Please enter a name.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        List<Potlucker> potluckerOptions = new ArrayList<>();
+
+        for (Potlucker potlucker : potluck.getPotluckers()) {
+            potluckerOptions.add(potlucker);
+        }
+
+        Potlucker[] potluckerArray = potluckerOptions.toArray(new Potlucker[0]);
+
+        Potlucker selectedPotlucker = (Potlucker) JOptionPane.showInputDialog(this,
+                "Which potlucker is bringing this dish?",
+                "Select Potlucker", JOptionPane.PLAIN_MESSAGE, null, potluckerArray, potluckerArray[0]);
+
+        CategoryName[] categoryStrings = CategoryName.values();
+        CategoryName selectedCategoryName = (CategoryName) JOptionPane.showInputDialog(this,
+                "Choose a category this dish belongs to:",
+                "Select Category", JOptionPane.PLAIN_MESSAGE, null, categoryStrings, categoryStrings[0]);
+
+        String inputServingSize = JOptionPane.showInputDialog(this, "How many people does the size of the dish serve?");
+        int dishServingSize;
+        try {
+            dishServingSize = Integer.parseInt(inputServingSize);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid number!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        dish = new Dish(dishName, selectedPotlucker, selectedCategoryName, dishServingSize);
+        potluck.addDish(dish);
+        allDishListModel.addElement(dishName);
 
     }
 
-    // EFFECTS: creates a list of dishes that were added 
+    // EFFECTS: creates a list of dishes that were added
     private void createDishList() {
-        
+        allDishListModel = new DefaultListModel<>();
+
+        for (Dish d : potluck.getDishes()) {
+            allDishListModel.addElement(d.getDishName());
+        }
+
+        allDishList = new JList<>(allDishListModel);
+        dishesPanel.add(new JScrollPane(allDishList));
     }
-
-
 
 }
