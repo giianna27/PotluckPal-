@@ -62,7 +62,7 @@ public class Potlucker {
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return potluckerName;
     }
 

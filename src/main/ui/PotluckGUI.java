@@ -24,6 +24,8 @@ public class PotluckGUI extends JFrame {
 
     private Potluck potluck;
 
+    // EFFECTS: contructs the GUI for potluckpal with a splashscreen, welcome page,
+    // and screen switches
     public PotluckGUI() {
         super("PotluckPal");
         jsonWriter = new JsonWriter(JSON_STORE);
@@ -34,7 +36,7 @@ public class PotluckGUI extends JFrame {
         Window window = splashScreen();
 
         try {
-            Thread.sleep(2000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -52,6 +54,7 @@ public class PotluckGUI extends JFrame {
 
     // Splash screen references:
     // https://github.com/clairez308/RecipeHub.git
+    // MODIFIES: this
     // EFFECTS: creates a splash screen when PotluckPal is opened;
     private Window splashScreen() {
         JWindow window = new JWindow();
@@ -70,13 +73,14 @@ public class PotluckGUI extends JFrame {
         return window;
     }
 
+    // MODIFIES: this
     // EFFECTS: displays the welcome screen that allows users to either create a new
     // potluck or load a previous one
     public void showWelcomeScreen() {
         JPanel welcomePanel = new JPanel();
         welcomePanel.setLayout(new BoxLayout(welcomePanel, BoxLayout.Y_AXIS));
         welcomePanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
-        welcomePanel.setBackground(new java.awt.Color(253, 241, 247, 0));
+        welcomePanel.setBackground(new Color(148, 188, 255));
 
         JLabel titleLabel = new JLabel("Welcome to PotluckPal!");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 32));
@@ -102,6 +106,7 @@ public class PotluckGUI extends JFrame {
         add(welcomePanel);
     }
 
+    // MODIFIES: this
     // EFFECTS: switches to the page where info about a new potluck is collected and
     // created
     private void switchToCreateNewPotluck() {
@@ -118,7 +123,9 @@ public class PotluckGUI extends JFrame {
         setVisible(true);
     }
 
-    // EFFECTS: loads the previous potluck on file and brings user to the main screen with data from previous potluck
+    // MODIFIES: this
+    // EFFECTS: loads the previous potluck on file and brings user to the main
+    // screen with data from previous potluck
     private void loadPreviousPotluck() {
 
         try {
@@ -139,6 +146,7 @@ public class PotluckGUI extends JFrame {
         setVisible(true);
     }
 
+    // MODIFIES: this
     // EFFECTS: saves the potluck to file
     public void saveCurrentPotluck() {
         System.out.println("saveCurrentPotluck called");
@@ -155,6 +163,7 @@ public class PotluckGUI extends JFrame {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: creates a new instance of a potluck and brings user to the main
     // screen
     public void createNewPotluck(String name, String dateString) {
@@ -165,6 +174,7 @@ public class PotluckGUI extends JFrame {
 
     }
 
+    // MODIFIES: this
     // EFFECTS: switches the frame to the main screen
     private void showMainScreen() {
         getContentPane().removeAll();

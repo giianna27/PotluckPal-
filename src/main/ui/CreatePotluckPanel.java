@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.Date;
 import java.awt.event.ActionEvent;
 
-// creates a new potluck with prompted info
+// creates a new potluck with prompted info from user input
 public class CreatePotluckPanel extends JPanel {
     private PotluckGUI potluckGUI;
     private JTextField potluckNameField;
@@ -27,9 +27,11 @@ public class CreatePotluckPanel extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         createPrompt();
         setUpGroupLayout();
+        setBackground(new Color(148, 188, 255));
 
     }
 
+    // MODIFIES: this
     // EFFECTS: creates the texts and prompts for creating a new potluck
     public void createPrompt() {
         JLabel titleLabel = new JLabel("Create New Potluck Event");
@@ -43,6 +45,7 @@ public class CreatePotluckPanel extends JPanel {
         createPanel.setBorder(BorderFactory.createEmptyBorder(100, 1, 100, 1));
         createPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         createPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        createPanel.setBackground(new Color(148, 188, 255));
         add(createPanel);
 
         enterPotluckName();
@@ -58,6 +61,7 @@ public class CreatePotluckPanel extends JPanel {
         createPotluckButton.addActionListener(e -> handleCreatePotluck());
     }
 
+    // MODIFIES: this
     // EFFECTS: sets up the group layout
     public void setUpGroupLayout() {
 
@@ -70,6 +74,7 @@ public class CreatePotluckPanel extends JPanel {
         setUpVerticalGroup();
     }
 
+    // MODIFIES: this
     // EFFECTS: sets up the horizontal group
     public void setUpHorizontalGroup() {
         nameGroupLayout.setHorizontalGroup(
@@ -86,10 +91,11 @@ public class CreatePotluckPanel extends JPanel {
                                 .addComponent(dateSpinner))
                         .addGroup(nameGroupLayout.createSequentialGroup()
                                 .addGap(20))
-                                .addComponent(createPotluckButton));
+                        .addComponent(createPotluckButton));
     }
 
-    // EFFECTS: sets up the vertical group 
+    // MODIFIES: this
+    // EFFECTS: sets up the vertical group
     public void setUpVerticalGroup() {
         nameGroupLayout.setVerticalGroup(
                 nameGroupLayout.createSequentialGroup()
@@ -103,8 +109,9 @@ public class CreatePotluckPanel extends JPanel {
                                 .addComponent(dateSpinner))
                         .addGap(20)
                         .addComponent(createPotluckButton));
-    }    
+    }
 
+    // MODIFIES: this
     // EFFECTS: creates label and text field for entering potluck name
     public void enterPotluckName() {
 
@@ -119,6 +126,7 @@ public class CreatePotluckPanel extends JPanel {
 
     }
 
+    // MODIFIES: this
     // EFFECTS: creates label and field for entering potluck date
     public void enterPotluckDate() {
 
@@ -137,6 +145,7 @@ public class CreatePotluckPanel extends JPanel {
         add(giveDateLabel);
     }
 
+    // MODIFIES: this
     // REQUIRES: potluckNameField != null and dateSpinner != null
     // EFFECTS: button event that saves the potluck name and the date the user set
     public void handleCreatePotluck() {
@@ -149,15 +158,13 @@ public class CreatePotluckPanel extends JPanel {
             return;
         }
 
-        this.enteredPotluckName = potluckName;        
+        this.enteredPotluckName = potluckName;
 
         Date selectedDate = (Date) dateSpinner.getValue();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         String dateString = sdf.format(selectedDate);
 
         potluckGUI.createNewPotluck(potluckName, dateString);
-
-        
     }
 
 }

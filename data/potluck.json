@@ -1,11 +1,12 @@
 {
     "date": "2025-11-20",
-    "potluckers": [
-        {"name": "gianna"},
-        {"name": "rin"},
-        {"name": "nhu"}
-    ],
-    "name": "potluck",
-    "dishes": [],
+    "potluckers": [{"name": "Gianna"}],
+    "name": "Gianna's Potluck",
+    "dishes": [{
+        "potlucker": "Gianna",
+        "name": "Dumplings",
+        "categoryName": "SNACK",
+        "servingSize": 4
+    }],
     "categories": []
 }
