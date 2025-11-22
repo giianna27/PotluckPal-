@@ -53,6 +53,7 @@ public class PotluckerTest {
     @Test
     void testAttendance() {
         assertFalse(testPotlucker1.attendance());
+        assertEquals("Jenise", testPotlucker1.toString());
     }
 
     @Test

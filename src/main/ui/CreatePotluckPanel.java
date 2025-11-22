@@ -8,6 +8,10 @@ import java.time.LocalDate;
 import java.util.Date;
 import java.awt.event.ActionEvent;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
+
 // creates a new potluck with prompted info from user input
 public class CreatePotluckPanel extends JPanel {
     private PotluckGUI potluckGUI;

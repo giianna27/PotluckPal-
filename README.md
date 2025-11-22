@@ -36,9 +36,9 @@ with friends and they come in so many different forms that I know a lot of peopl
 
 # Instructions for End User
 
-- You can view the panel that displays the Xs that have already been added to the Y by...
-- You can generate the first required action related to the user story "adding multiple Xs to a Y" by...
-- You can generate the second required action related to the user story "adding multiple Xs to a Y" by...
+- You can view the panel that displays the Dishes that have already been added to the Potluck Categories by navigating to the "Categories" tab and selecting which category you would like to view the dishes for, each one will display a different list of dishes depending on the category that was assigned to the dish upon creation 
+- You can add multiple potluckers to the potluck by navigating to the "Potluckers" tab and clicking the "Create Poltucker" button, which will then prompt you to create a potlucker by inputting their name, which will then add then to the list of potluckers on the tab 
+- You can generate add multiple dishes to the potluck by navigating to the "Dishes" tab and clicking the "Create Dish" button, which will generate a series of prompts for the dish that you want to create, and it will add that dish to the table in the tab that displays the details the user just inputted about the dish 
 - You can locate my visual component by running the application to see the splash screen and navigating to the main screen to see the icons on the tabs and option panes when creating new Potluckers and new Dishes
 - You can save the state of my application by clicking the "Save Potluck" button at the bottom of the screen in the "Potluck Info" tab 
 - You can reload the state of my application by clicking the "Load Potluck" button on the welcome page that appears after the splash screen upon opening the app

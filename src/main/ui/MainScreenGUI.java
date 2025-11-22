@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.awt.event.ActionEvent;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 // represents the main screen where users can access info about the potluck and add dishes, categories, and potluckers 
 public class MainScreenGUI extends JPanel {
     private Potluck potluck;
