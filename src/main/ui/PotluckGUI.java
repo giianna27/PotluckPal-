@@ -15,6 +15,7 @@ import java.time.LocalDate;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+
 @ExcludeFromJacocoGeneratedReport
 
 // Represents the welcome page with options to create new potluck or load previously created potluck

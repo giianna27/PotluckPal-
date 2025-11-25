@@ -1,12 +1,55 @@
 {
-    "date": "2025-11-20",
-    "potluckers": [{"name": "Gianna"}],
-    "name": "Gianna's Potluck",
-    "dishes": [{
-        "potlucker": "Gianna",
-        "name": "Dumplings",
-        "categoryName": "SNACK",
-        "servingSize": 4
-    }],
+    "date": "2025-12-06",
+    "potluckers": [
+        {"name": "gianna"},
+        {"name": "leon"},
+        {"name": "jenise"},
+        {"name": "peyton"}
+    ],
+    "name": "peyton\"s potluck",
+    "dishes": [
+        {
+            "potlucker": "gianna",
+            "name": "noodles",
+            "categoryName": "MAIN_COURSE",
+            "servingSize": 4
+        },
+        {
+            "potlucker": "gianna",
+            "name": "sushi",
+            "categoryName": "APPETIZER",
+            "servingSize": 2
+        },
+        {
+            "potlucker": "leon",
+            "name": "salad",
+            "categoryName": "APPETIZER",
+            "servingSize": 7
+        },
+        {
+            "potlucker": "jenise",
+            "name": "crackers",
+            "categoryName": "SNACK",
+            "servingSize": 8
+        },
+        {
+            "potlucker": "gianna",
+            "name": "cake",
+            "categoryName": "DESSERT",
+            "servingSize": 6
+        },
+        {
+            "potlucker": "jenise",
+            "name": "rice",
+            "categoryName": "TABLEWARE",
+            "servingSize": 4
+        },
+        {
+            "potlucker": "peyton",
+            "name": "carrots",
+            "categoryName": "SNACK",
+            "servingSize": 4
+        }
+    ],
     "categories": []
 }
