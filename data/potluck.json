@@ -1,55 +1,81 @@
 {
-    "date": "2025-12-06",
+    "date": "2026-01-27",
     "potluckers": [
-        {"name": "gianna"},
-        {"name": "leon"},
-        {"name": "jenise"},
-        {"name": "peyton"}
+        {"name": "Emily"},
+        {"name": "Jeremy"},
+        {"name": "Sonya"}
     ],
-    "name": "peyton\"s potluck",
+    "name": "Gianna's Potluck",
     "dishes": [
         {
-            "potlucker": "gianna",
-            "name": "noodles",
+            "potlucker": "Emily",
+            "name": "Beef curry udon",
             "categoryName": "MAIN_COURSE",
-            "servingSize": 4
-        },
-        {
-            "potlucker": "gianna",
-            "name": "sushi",
-            "categoryName": "APPETIZER",
-            "servingSize": 2
-        },
-        {
-            "potlucker": "leon",
-            "name": "salad",
-            "categoryName": "APPETIZER",
-            "servingSize": 7
-        },
-        {
-            "potlucker": "jenise",
-            "name": "crackers",
-            "categoryName": "SNACK",
-            "servingSize": 8
-        },
-        {
-            "potlucker": "gianna",
-            "name": "cake",
-            "categoryName": "DESSERT",
             "servingSize": 6
         },
         {
-            "potlucker": "jenise",
-            "name": "rice",
-            "categoryName": "TABLEWARE",
-            "servingSize": 4
+            "potlucker": "Grace",
+            "name": "Cupcakes",
+            "categoryName": "DESSERT",
+            "servingSize": 8
         },
         {
-            "potlucker": "peyton",
-            "name": "carrots",
+            "potlucker": "Jeremy",
+            "name": "Sweet potato fries",
+            "categoryName": "APPETIZER",
+            "servingSize": 5
+        },
+        {
+            "potlucker": "Emily",
+            "name": "test",
             "categoryName": "SNACK",
-            "servingSize": 4
+            "servingSize": 3
+        },
+        {
+            "potlucker": "Emily",
+            "name": "hhhhhh",
+            "categoryName": "SNACK",
+            "servingSize": 3
+        },
+        {
+            "potlucker": "Emily",
+            "name": "test",
+            "categoryName": "SNACK",
+            "servingSize": 3
         }
     ],
-    "categories": []
+    "categories": [
+        {
+            "name": "SNACK",
+            "dishes": [
+                {"name": "test"},
+                {"name": "hhhhhh"},
+                {"name": "test"}
+            ]
+        },
+        {
+            "name": "APPETIZER",
+            "dishes": [{"name": "Sweet potato fries"}]
+        },
+        {
+            "name": "MAIN_COURSE",
+            "dishes": [{"name": "Beef curry udon"}]
+        },
+        {
+            "name": "DESSERT",
+            "dishes": [{"name": "Cupcakes"}]
+        },
+        {
+            "name": "DRINK",
+            "dishes": []
+        },
+        {
+            "name": "TABLEWARE",
+            "dishes": []
+        },
+        {
+            "name": "OTHER",
+            "dishes": []
+        }
+    ]
 }

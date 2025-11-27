@@ -34,7 +34,7 @@ public class Potlucker {
     // EFFECTS: returns the attendee's attendance status; false = not coming, true =
     // coming
     public boolean attendance() {
-        return this.attendance;
+        return attendance;
     }
 
     // MODIFIES: this
@@ -42,7 +42,7 @@ public class Potlucker {
     // coming
     // to the potluck
     public void confirmAttendance() {
-        this.attendance = true;
+        attendance = true;
     }
 
     // MODIFIES: this
@@ -50,15 +50,15 @@ public class Potlucker {
     // are not coming
     // to the potluck
     public void cancelAttendance() {
-        this.attendance = false;
+        attendance = false;
     }
 
     public String getPotluckerName() {
-        return this.potluckerName;
+        return potluckerName;
     }
 
     public List<Dish> getPotluckerDishes() {
-        return this.potluckerDishes;
+        return potluckerDishes;
     }
 
     @Override

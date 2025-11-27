@@ -56,6 +56,8 @@ public class Dish {
     // MODIFIES: this
     public void setDishName(String dishName) {
         this.dishName = dishName;
+
+        EventLog.getInstance().logEvent(new Event("Dish has been named:" + dishName));
     }
 
     public Potlucker getPotlucker() {
@@ -66,6 +68,8 @@ public class Dish {
     // MODIFIES: this
     public void setPotlucker(Potlucker potlucker) {
         this.potlucker = potlucker;
+
+        EventLog.getInstance().logEvent(new Event("Potlucker for this dish has been set as:" + potlucker));
     }
 
     public CategoryName getCategory() {
@@ -75,6 +79,8 @@ public class Dish {
     // MODIFIES: this
     public void setCategory(CategoryName categoryName) {
         this.categoryName = categoryName;
+
+        EventLog.getInstance().logEvent(new Event("Category for this dish has been set as:" + categoryName));
     }
 
     public int getServingSize() {
@@ -87,6 +93,8 @@ public class Dish {
         if (servingSize > 0) {
             this.servingSize = servingSize;
         }
+
+        EventLog.getInstance().logEvent(new Event("Serving size for this dish has been set as:" + servingSize));
     }
 
     // EFFECTS: returns this dish as a JSON object

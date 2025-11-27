@@ -2,6 +2,7 @@ package ui;
 
 import javax.swing.*;
 
+import model.potluck.EventLog;
 import model.potluck.Potluck;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -133,6 +134,8 @@ public class PotluckGUI extends JFrame {
     // screen with data from previous potluck
     private void loadPreviousPotluck() {
 
+        EventLog.getInstance().clear();
+
         try {
             potluck = jsonReader.read();
             JOptionPane.showMessageDialog(this, String.format("Loaded your potluck from " + JSON_STORE), "Loaded",
@@ -154,7 +157,6 @@ public class PotluckGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: saves the potluck to file
     public void saveCurrentPotluck() {
-        System.out.println("saveCurrentPotluck called");
 
         try {
             jsonWriter.open();
@@ -175,6 +177,8 @@ public class PotluckGUI extends JFrame {
 
         LocalDate date = LocalDate.parse(dateString);
         potluck = new Potluck(name, date);
+        potluck.setPotluckName(name);
+        potluck.setDate(date);
         showMainScreen();
 
     }

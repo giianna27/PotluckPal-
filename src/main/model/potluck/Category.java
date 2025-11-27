@@ -27,6 +27,8 @@ public class Category {
         if (dish.getCategory() == this.categoryName) {
             dishes.add(dish);
         }
+
+        EventLog.getInstance().logEvent(new Event("Added " + dish + " to " + categoryName));
     }
 
     // MODIFIES: this

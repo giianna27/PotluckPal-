@@ -26,6 +26,7 @@ public class Potluck {
         this.categories = new ArrayList<Category>();
         this.potluckers = new ArrayList<Potlucker>();
         this.dishes = new ArrayList<Dish>();
+
     }
 
     // MODIFIES: this, categories
@@ -40,18 +41,26 @@ public class Potluck {
     // EFFECTS adds a dish to the list of dishes in the potluck
     public void addDish(Dish dish) {
         dishes.add(dish);
+
+        String dishName = dish.getDishName();
+
+        EventLog.getInstance().logEvent(new Event(dishName + " has been added as a dish to the potluck."));
     }
 
     // MODIFIES: this, potluckers
     // EFFECTS: adds a potlucker to the list of potluckers attending the potluck
     public void addPotlucker(Potlucker potlucker) {
         potluckers.add(potlucker);
+
+        EventLog.getInstance().logEvent(new Event(potlucker + " has been added as a potlucker to the potluck."));
     }
 
     // MODIFIES: this, potluckers
     // EFFECTS: removes a potlucker to the list of potluckers attending the potluck
     public void removePotlucker(Potlucker potlucker) {
         potluckers.remove(potlucker);
+
+        EventLog.getInstance().logEvent(new Event(potlucker + " has been removed as a potlucker from the potluck."));
     }
 
     public Potlucker findPotlucker(String potluckerName) {
@@ -107,6 +116,8 @@ public class Potluck {
         if (potluckName != "") {
             this.potluckName = potluckName;
         }
+
+        EventLog.getInstance().logEvent(new Event("This potluck has been named: " + potluckName));
     }
 
     public String getPotluckName() {
@@ -123,6 +134,8 @@ public class Potluck {
         if (!date.isBefore(LocalDate.now())) {
             this.date = date;
         }
+
+        EventLog.getInstance().logEvent(new Event("The date of this potluck has been set as:" + date));
     }
 
     public List<Category> getCategories() {

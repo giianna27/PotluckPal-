@@ -12,6 +12,8 @@ import org.json.*;
 import model.potluck.Category;
 import model.potluck.CategoryName;
 import model.potluck.Dish;
+import model.potluck.Event;
+import model.potluck.EventLog;
 import model.potluck.Potluck;
 import model.potluck.Potlucker;
 import model.potluck.Potluck.*;
@@ -57,6 +59,8 @@ public class JsonReader {
         addCategories(potluck, jsonObject);
         addPotluckers(potluck, jsonObject);
         addDishes(potluck, jsonObject);
+
+        EventLog.getInstance().logEvent(new Event("Previous potluck has been loaded."));
 
         return potluck;
     }

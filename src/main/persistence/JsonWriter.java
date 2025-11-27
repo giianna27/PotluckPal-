@@ -3,6 +3,8 @@ package persistence;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.potluck.Event;
+import model.potluck.EventLog;
 import model.potluck.Potluck;
 
 import java.io.*;
@@ -46,6 +48,8 @@ public class JsonWriter {
     // EFFECTS: writes string to file
     private void saveToFile(String json) {
         writer.print(json);
+
+        EventLog.getInstance().logEvent(new Event("Potluck has been saved."));
     }
 
 }

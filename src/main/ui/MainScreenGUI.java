@@ -6,6 +6,8 @@ import javax.swing.table.DefaultTableModel;
 
 import model.potluck.CategoryName;
 import model.potluck.Dish;
+import model.potluck.Event;
+import model.potluck.EventLog;
 import model.potluck.Potluck;
 import model.potluck.Potlucker;
 
@@ -146,8 +148,10 @@ public class MainScreenGUI extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int index = potluckerList.getSelectedIndex();
+                // potluck.getPotluckers().remove(index);
+                Potlucker toRemove = potluck.getPotluckers().get(index);
+                potluck.removePotlucker(toRemove);
                 potluckerListModel.remove(index);
-                potluck.getPotluckers().remove(index);
             }
         });
 
@@ -331,9 +335,15 @@ public class MainScreenGUI extends JPanel {
         }
     }
 
+    // Method sourced from AlarmSystem
+    // URL: https://github.students.cs.ubc.ca/CPSC210/AlarmSystem.git
     // MODIFIES: potluckGUI
-    // EFFECTS: quits PotluckPal
+    // EFFECTS: quits PotluckPal and prints log of events in console 
     private void quit() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.getDescription() + " on " + event.getDate());
+        }
+        System.exit(0);
         potluckGUI.dispose();
     }
 }

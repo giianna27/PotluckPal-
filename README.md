@@ -42,3 +42,15 @@ with friends and they come in so many different forms that I know a lot of peopl
 - You can locate my visual component by running the application to see the splash screen and navigating to the main screen to see the icons on the tabs and option panes when creating new Potluckers and new Dishes
 - You can save the state of my application by clicking the "Save Potluck" button at the bottom of the screen in the "Potluck Info" tab 
 - You can reload the state of my application by clicking the "Load Potluck" button on the welcome page that appears after the splash screen upon opening the app
+
+# Phase 4: Task 2
+This potluck has been named: Gianna's Potluck on Wed Nov 26 22:52:11 PST 2025
+The date of this potluck has been set as:2026-01-27 on Wed Nov 26 22:52:11 PST 2025
+Emily has been added as a potlucker to the potluck. on Wed Nov 26 22:52:17 PST 2025
+Jeremy has been added as a potlucker to the potluck. on Wed Nov 26 22:52:20 PST 2025
+Grace has been added as a potlucker to the potluck. on Wed Nov 26 22:52:24 PST 2025
+Sonya has been added as a potlucker to the potluck. on Wed Nov 26 22:52:26 PST 2025
+Beef curry udon has been added as a dish to the potluck. on Wed Nov 26 22:53:09 PST 2025
+Cupcakes has been added as a dish to the potluck. on Wed Nov 26 22:53:28 PST 2025
+Sweet potato fries has been added as a dish to the potluck. on Wed Nov 26 22:54:09 PST 2025
+Potluck has been saved. on Wed Nov 26 22:54:12 PST 2025
