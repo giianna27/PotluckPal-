@@ -6,9 +6,10 @@ import java.util.List;
 import org.json.JSONObject;
 
 import model.potluck.Dish;
+import persistence.Writable;
 
 //Represents a potlucker who is an attendee at the potluck. Potluckers have a name. 
-public class Potlucker {
+public class Potlucker implements Writable {
     private String potluckerName;
     private boolean attendance;
     private List<Dish> potluckerDishes;

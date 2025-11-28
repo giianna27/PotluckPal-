@@ -30,7 +30,8 @@ with friends and they come in so many different forms that I know a lot of peopl
 - As a User, I want to be able to view a list of dishes that are part of a certain category. 
 - As a User, I want to check if a dish is already in the list of all dishes. 
 - As a User, I want to check if a category has any dishes
-- As a User, I want to create a Potluck event where people can add themselves as an attendee and add the dishes they plan to bring
+- As a User, I want to create a Potluck event where people can add themselves as an attendee and add the dishes they 
+  plan to bring
 - As a User, I want to be have the option to save the data I stored in a Potluck to file
 - As a User, I want to be have the option to reload and resume the Potluck that I created earlier  
 
@@ -54,3 +55,6 @@ Beef curry udon has been added as a dish to the potluck. on Wed Nov 26 22:53:09 
 Cupcakes has been added as a dish to the potluck. on Wed Nov 26 22:53:28 PST 2025
 Sweet potato fries has been added as a dish to the potluck. on Wed Nov 26 22:54:09 PST 2025
 Potluck has been saved. on Wed Nov 26 22:54:12 PST 2025
+
+# Phase 4: Task 3
+Given more time, I would improve the design of PotluckPal by refactoring the duplicate code in my UI classes. PotluckPal and PotluckGUI share many of the same functionalities that are used when users build their potlucks. The error messages would be a good component to abstract, as they are the same for both the terminal UI and the GUI, and it would make the implementation of these error messages more convinient and consistent. The duplication manifests in both structure and logic, as there are multiple instances where the methods implement the function of adding dishes to the potluck, adding potluckers to the potluck, and adding dishes to categories. Another part to refactor would be adding the iterator pattern to to Potluck to iterate over dishes. Currently, Potluck accesses Dishes through getDishes(), which exposes the internal list, so adding the iterator pattern would allow for-each loops without accessing internal state directly. 

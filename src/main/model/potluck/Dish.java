@@ -2,8 +2,10 @@ package model.potluck;
 
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 // Represents a dish having a category, a potlucker (string) who is bringing the dish 
-public class Dish {
+public class Dish implements Writable {
     private String dishName;
     private Potlucker potlucker;
     private CategoryName categoryName;

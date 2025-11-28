@@ -6,9 +6,11 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 
 //Represents a list of dishes that belong to a category  
-public class Category {
+public class Category implements Writable {
     private CategoryName categoryName;
     private List<Dish> dishes;
 

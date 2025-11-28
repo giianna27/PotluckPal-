@@ -8,9 +8,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import model.potluck.Dish;
+import persistence.Writable;
 
 // Represents a potluck event with a name, date, guest list of Potluckers, and list of Categories  
-public class Potluck {
+public class Potluck implements Writable {
     private String potluckName;
     private LocalDate date;
     private List<Category> categories;

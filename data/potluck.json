@@ -1,81 +1,15 @@
 {
-    "date": "2026-01-27",
+    "date": "2025-11-27",
     "potluckers": [
-        {"name": "Emily"},
-        {"name": "Jeremy"},
-        {"name": "Sonya"}
+        {"name": "jessica"},
+        {"name": "gianna"}
     ],
-    "name": "Gianna's Potluck",
-    "dishes": [
-        {
-            "potlucker": "Emily",
-            "name": "Beef curry udon",
-            "categoryName": "MAIN_COURSE",
-            "servingSize": 6
-        },
-        {
-            "potlucker": "Grace",
-            "name": "Cupcakes",
-            "categoryName": "DESSERT",
-            "servingSize": 8
-        },
-        {
-            "potlucker": "Jeremy",
-            "name": "Sweet potato fries",
-            "categoryName": "APPETIZER",
-            "servingSize": 5
-        },
-        {
-            "potlucker": "Emily",
-            "name": "test",
-            "categoryName": "SNACK",
-            "servingSize": 3
-        },
-        {
-            "potlucker": "Emily",
-            "name": "hhhhhh",
-            "categoryName": "SNACK",
-            "servingSize": 3
-        },
-        {
-            "potlucker": "Emily",
-            "name": "test",
-            "categoryName": "SNACK",
-            "servingSize": 3
-        }
-    ],
-    "categories": [
-        {
-            "name": "SNACK",
-            "dishes": [
-                {"name": "test"},
-                {"name": "hhhhhh"},
-                {"name": "test"}
-            ]
-        },
-        {
-            "name": "APPETIZER",
-            "dishes": [{"name": "Sweet potato fries"}]
-        },
-        {
-            "name": "MAIN_COURSE",
-            "dishes": [{"name": "Beef curry udon"}]
-        },
-        {
-            "name": "DESSERT",
-            "dishes": [{"name": "Cupcakes"}]
-        },
-        {
-            "name": "DRINK",
-            "dishes": []
-        },
-        {
-            "name": "TABLEWARE",
-            "dishes": []
-        },
-        {
-            "name": "OTHER",
-            "dishes": []
-        }
-    ]
+    "name": "Jessica's Potluck",
+    "dishes": [{
+        "potlucker": "jessica",
+        "name": "noodle",
+        "categoryName": "MAIN_COURSE",
+        "servingSize": 9
+    }],
+    "categories": []
 }
